@@ -4,168 +4,235 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mobilemed Tools v4.0</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        // Aplica o tema antes de desenhar a página (evita "piscar" claro → escuro)
+        (function() {
+            try {
+                var t = localStorage.getItem('mobilemed-tema');
+                if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'escuro';
+                if (t === 'escuro') document.documentElement.classList.add('tema-escuro-pre');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
-<!-- Botão de alternância de tema -->
-<button class="tema-toggle" onclick="alternarTema()" id="temaBtn">
-    <span class="tema-icon">☀️</span>
-    <span id="temaLabel">Tema Claro</span>
-</button>
+<!-- ========================================
+     BARRA LATERAL
+     ======================================== -->
+<nav class="rail" aria-label="Seções">
+    <a href="#" class="rail-logo" onclick="irPara('inicio'); return false;" aria-label="Mobilemed Tools — início">
+        <img src="img/icone-mobilemed.png" alt="Logo Mobilemed">
+    </a>
+    <button class="tab-btn active" data-tab="inicio" onclick="switchTab('inicio', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><button class="tab-btn" data-tab="geral" onclick="switchTab('geral', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/></svg><span>Geral</span></button><button class="tab-btn" data-tab="suporte" onclick="switchTab('suporte', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg><span>Suporte</span></button><button class="tab-btn" data-tab="query" onclick="switchTab('query', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg><span>Implantação</span></button>
+</nav>
+
+<div class="app">
 
 <!-- ========================================
-     HEADER & ABAS PRINCIPAIS
+     INÍCIO
      ======================================== -->
-<div class="app-header">
-    <h1>🏥 Mobilemed Tools</h1>
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('geral', this)">⚙️ Geral</button>
-        <button class="tab-btn" onclick="switchTab('suporte', this)">🛠️ Suporte</button>
-        <button class="tab-btn" onclick="switchTab('query', this)">🚀 Implantação</button>
+<div id="tab-inicio" class="tab-panel active">
+    <div class="container">
+        <header class="home-hero">
+            <div class="hero-topo hero-topo-fim">
+                <span class="hero-data" id="homeData"></span>
+                <button type="button" class="tema-toggle" onclick="alternarTema()" aria-label="Alternar tema claro/escuro" title="Alternar tema"><span class="tema-ic-lua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="tema-ic-sol"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+            </div>
+            <div class="home-marca">
+                <img src="img/logo-mobilemed-branca.png" alt="mobilemed">
+                <span class="home-marca-sep"></span>
+                <span class="home-marca-tools">Tools</span>
+                <span class="home-versao">v4.0</span>
+            </div>
+            <h1>O que vamos resolver hoje?</h1>
+            <div class="home-busca-wrap">
+                <label class="home-busca">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5"/></svg>
+                    <span class="sr-only">Buscar ferramenta ou storage</span>
+                    <input type="text" id="homeBusca" placeholder="Buscar ferramenta ou storage…" autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+                <div class="home-resultados" id="homeResultados" hidden></div>
+            </div>
+            <div class="home-atalhos">
+                <button type="button" onclick="irPara('geral','assinatura')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Gerar assinatura</button>
+                <button type="button" onclick="irPara('geral','senha')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 10h.01"/></svg>Gerar senha</button>
+                <button type="button" onclick="irPara('suporte','cecho')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Testar C-ECHO</button>
+                <button type="button" onclick="irPara('suporte','storage')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Abrir storage</button>
+            </div>
+        </header>
+
+        <main class="home-main">
+            <section class="home-secao">
+                <div class="home-secao-topo">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M9 10.8V4h6v6.8l3 3.2H6z"/></svg><h2>Fixadas</h2><span class="home-secao-sub">· suas ferramentas do dia a dia</span>
+                </div>
+                <div class="home-fixadas" id="homeFixadas"></div>
+            </section>
+
+            <section class="home-secao" id="homeTodas">
+                <div class="home-secao-topo">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><h2>Todas as ferramentas</h2>
+                    <div class="home-filtro" id="homeFiltro">
+                        <button type="button" class="active" data-filtro="todas">Todas <span></span></button>
+                        <button type="button" data-filtro="geral">Geral <span></span></button>
+                        <button type="button" data-filtro="suporte">Suporte <span></span></button>
+                        <button type="button" data-filtro="query">Implantação <span></span></button>
+                    </div>
+                </div>
+                <div class="home-ferramentas" id="homeFerramentas"></div>
+            </section>
+
+            <section class="home-storages">
+                <strong>Storages</strong>
+                <div id="homeStorages"></div>
+            </section>
+        </main>
     </div>
 </div>
 
 <!-- ========================================
-     ABA 1: GERAL
+     PAINEL: GERAL
      ======================================== -->
-<div id="tab-geral" class="tab-panel active">
+<div id="tab-geral" class="tab-panel">
     <div class="container">
-        <h2>⚙️ Geral</h2>
-
-        <!-- Sub-abas internas -->
-        <div class="qb-tabs">
-            <button class="qb-tab active" onclick="geralSwitchTab('assinatura', this)">🩺 Gerador de Assinatura</button>
-            <button class="qb-tab" onclick="geralSwitchTab('senha', this)">🔐 Gerador de Senha</button>
-            <button class="qb-tab" onclick="geralSwitchTab('logo', this)">🖼️ Logo da Unidade</button>
-        </div>
-
-        <!-- ── SUB-ABA: GERADOR DE ASSINATURA ── -->
-        <div id="geral-panel-assinatura" class="qb-panel active">
-
-            <div class="info-box">
-                💡 <strong>Versão Simples:</strong> Remoção de fundo por detecção de cor! 🎨
-                <br><small>⚡ Rápido e sem dependências externas</small>
+        <header class="painel-hero">
+            <div class="hero-topo">
+                <span class="hero-crumb">Início › Geral › <strong class="crumb-atual">Gerador de Assinatura</strong></span>
+                <span class="hero-acoes">
+                    <span class="hero-marca"><img src="img/logo-mobilemed-branca.png" alt="mobilemed"><span>Tools</span></span>
+                    <button type="button" class="tema-toggle" onclick="alternarTema()" aria-label="Alternar tema claro/escuro" title="Alternar tema"><span class="tema-ic-lua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="tema-ic-sol"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+                </span>
             </div>
-
-            <!-- Upload da assinatura principal -->
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M10 16v4"/></svg>Geral</h2>
+            <p class="hero-sub">Assinaturas, senhas e logos das unidades</p>
+        </header>
+        <div class="qb-tabs painel-tabs"><button class="qb-tab active" data-sub="assinatura" data-label="Gerador de Assinatura" onclick="geralSwitchTab('assinatura', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Gerador de Assinatura</span></button><button class="qb-tab" data-sub="senha" data-label="Gerador de Senha" onclick="geralSwitchTab('senha', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 10h.01"/></svg><span>Gerador de Senha</span></button><button class="qb-tab" data-sub="logo" data-label="Logo da Unidade" onclick="geralSwitchTab('logo', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM8.5 9.5h.01M21 15l-5-5L5 19"/></svg><span>Logo da Unidade</span></button></div>
+        <div id="geral-panel-assinatura" class="qb-panel active">
+            <div class="ass-grid">
+                <div class="ass-col">
+                    <section class="card">
+                        <h3 class="card-titulo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM8.5 9.5h.01M21 15l-5-5L5 19"/></svg>Imagem da assinatura</h3>
+<!-- Upload da assinatura principal -->
             <div class="upload-section">
                 <div class="file-input-wrapper">
-                    <label for="fileInput" class="file-input-label">📁 Selecionar Imagem da Assinatura</label>
+                    <label for="fileInput" class="file-input-label">Selecionar Imagem da Assinatura</label>
                     <input type="file" id="fileInput" accept="image/*">
                 </div>
-                <div id="fileName" style="text-align: center; margin-top: 10px;"></div>
-                <div id="imagePreviewContainer" style="display: none; text-align: center;">
+                <div id="fileName" style="text-align: center; margin-top: 10px"></div>
+                <div id="imagePreviewContainer" style="display: none; text-align: center">
                     <img id="imagePreview" class="image-preview" alt="Preview da imagem">
                 </div>
-                <div style="text-align: center; margin-top: 15px;">
+                <div style="text-align: center; margin-top: 15px">
                     <button class="btn btn-warning hidden" onclick="removeBackground()" id="removeBgBtn">
-                        🎨 Remover Fundo
+                        Remover Fundo
                     </button>
                 </div>
 
                 <!-- Slider de threshold do fundo -->
-                <div id="bgThresholdSection" class="hidden" style="margin-top: 18px; padding: 14px 18px; background: rgba(255,255,255,0.10); border-radius: 10px;">
-                    <label for="bgThreshold" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px; font-size:13px;">
-                        <span>🎚️ Sensibilidade da remoção</span>
-                        <span id="bgThresholdValue" style="font-weight:600; font-size:14px;">—</span>
+                <div id="bgThresholdSection" class="hidden" style="margin-top: 18px; padding: 14px 18px; border-radius: 10px">
+                    <label for="bgThreshold" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px">
+                        <span>Sensibilidade da remoção</span>
+                        <span id="bgThresholdValue" style="font-weight: 600; font-size: 14px">—</span>
                     </label>
                     <input type="range" id="bgThreshold" min="5" max="120" value="35" step="1"
-                           style="width:100%;" oninput="bgThresholdAtualizar(1)">
-                    <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.6; margin-top:4px;">
+                           style="width: 100%" oninput="bgThresholdAtualizar(1)">
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; opacity: 0.6; margin-top: 4px">
                         <span>Menos remoção</span>
                         <span>Mais remoção</span>
                     </div>
                 </div>
 
                 <!-- Barra de progresso -->
-                <div id="modelProgress" class="hidden" style="margin-top: 20px;">
-                    <div style="background: rgba(255,255,255,0.2); border-radius: 10px; padding: 15px;">
-                        <p style="margin: 0 0 10px 0; text-align: center;">
+                <div id="modelProgress" class="hidden" style="margin-top: 20px">
+                    <div style="border-radius: 10px; padding: 15px">
+                        <p style="margin: 0 0 10px 0; text-align: center">
                             <strong id="progressText">Processando...</strong>
                         </p>
-                        <div style="background: rgba(0,0,0,0.2); border-radius: 5px; height: 20px; overflow: hidden;">
-                            <div id="progressBar" style="background: linear-gradient(90deg, #11998e, #38ef7d); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                        <div style="border-radius: 5px; height: 20px; overflow: hidden">
+                            <div id="progressBar" style="background: linear-gradient(90deg, #11998e, #38ef7d); height: 100%; width: 0%; transition: width 0.3s"></div>
                         </div>
-                        <p style="margin: 10px 0 0 0; text-align: center; font-size: 0.9em;">
+                        <p style="margin: 10px 0 0 0; text-align: center; font-size: 0.9em">
                             <span id="progressPercent">0%</span>
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Painel de ajustes -->
+                                </section>
+<!-- Painel de ajustes -->
             <div class="adjustment-section hidden" id="adjustmentSection">
-                <h3 style="text-align: center; margin-bottom: 20px;">🎨 Ajustes da Assinatura</h3>
+                <h3 style="text-align: center; margin-bottom: 20px">Ajustes da Assinatura</h3>
 
                 <div class="auto-filters-box">
-                    <h4 style="margin-bottom: 15px;">⚡ Filtros Automáticos</h4>
+                    <h4 style="margin-bottom: 15px">Filtros Automáticos</h4>
 
                     <div class="checkbox-group">
                         <input type="checkbox" id="convertToBlack">
-                        <label for="convertToBlack" style="margin-bottom: 0;">🖤 Converter para preto puro</label>
+                        <label for="convertToBlack" style="margin-bottom: 0">Converter para preto puro</label>
                     </div>
-                    <div class="helper-text" style="margin-bottom: 15px;">💡 Preenche com preto (RGB: 0,0,0)</div>
+                    <div class="helper-text" style="margin-bottom: 15px">Preenche com preto (RGB: 0,0,0)</div>
 
                     <div class="checkbox-group">
                         <input type="checkbox" id="cleanWeakPixels">
-                        <label for="cleanWeakPixels" style="margin-bottom: 0;">🧹 Limpar pixels fracos</label>
+                        <label for="cleanWeakPixels" style="margin-bottom: 0">Limpar pixels fracos</label>
                     </div>
-                    <div class="helper-text" style="margin-bottom: 15px;">💡 Remove pixels quase transparentes (alpha &lt; 15)</div>
+                    <div class="helper-text" style="margin-bottom: 15px">Remove pixels quase transparentes (alpha &lt; 15)</div>
 
                     <div class="checkbox-group">
                         <input type="checkbox" id="autoCrop">
-                        <label for="autoCrop" style="margin-bottom: 0;">✂️ Crop automático</label>
+                        <label for="autoCrop" style="margin-bottom: 0">Crop automático</label>
                     </div>
-                    <div class="helper-text" style="margin-bottom: 15px;">💡 Remove bordas vazias, adiciona margem de 15px</div>
+                    <div class="helper-text" style="margin-bottom: 15px">Remove bordas vazias, adiciona margem de 15px</div>
 
                     <div class="checkbox-group">
                         <input type="checkbox" id="applyPythonFilters">
-                        <label for="applyPythonFilters" style="margin-bottom: 0;">🐍 Filtros padrão Python</label>
+                        <label for="applyPythonFilters" style="margin-bottom: 0">Filtros padrão Python</label>
                     </div>
-                    <div class="helper-text" style="margin-bottom: 15px;">💡 Contraste 2.0x + Nitidez automática (desativa controles manuais)</div>
+                    <div class="helper-text" style="margin-bottom: 15px">Contraste 2.0x + Nitidez automática (desativa controles manuais)</div>
                 </div>
 
                 <div class="manual-controls" id="manualControls">
-                    <h4 style="margin: 25px 0 15px 0;">🎚️ Controles Manuais</h4>
+                    <h4 style="margin: 25px 0 15px 0">Controles Manuais</h4>
 
                     <div class="form-group">
                         <label for="contrast">Contraste: <span class="threshold-value" id="contrastValue">100%</span></label>
                         <input type="range" id="contrast" min="50" max="600" value="200" step="5">
-                        <div class="helper-text">💡 Ajuste de 50% a 600% (padrão 200%)</div>
+                        <div class="helper-text">Ajuste de 50% a 600% (padrão 200%)</div>
                     </div>
 
                     <div class="form-group">
                         <label for="sharpness">Nitidez: <span class="threshold-value" id="sharpnessValue">0</span></label>
                         <input type="range" id="sharpness" min="0" max="20" value="0" step="1">
-                        <div class="helper-text">💡 Deixa as bordas mais definidas (0-20)</div>
+                        <div class="helper-text">Deixa as bordas mais definidas (0-20)</div>
                     </div>
                 </div>
 
-                <div style="text-align: center; margin-top: 20px;">
-                    <button class="btn btn-secondary" onclick="resetAdjustments()">🔄 Restaurar Padrão</button>
-                    <button class="btn btn-info" onclick="applyFiltersPreview()">👁️ Visualizar Filtros</button>
+                <div style="text-align: center; margin-top: 20px">
+                    <button class="btn btn-secondary" onclick="resetAdjustments()">Restaurar Padrão</button>
+                    <button class="btn btn-info" onclick="applyFiltersPreview()">Visualizar Filtros</button>
                 </div>
             </div>
 
-            <!-- Checkbox segunda assinatura -->
-            <div class="checkbox-group" style="margin-bottom: 25px;">
-                <input type="checkbox" id="enableSecondSignature">
-                <label for="enableSecondSignature" style="margin-bottom: 0;">
-                    📝 Adicionar segunda assinatura (lado a lado)
-                </label>
-            </div>
-
-            <!-- Dados do profissional 1 -->
+                            </div>
+                <div class="ass-col">
+                    <section class="card">
+<!-- Dados do profissional 1 -->
             <div id="doctor1Section">
-                <h3 style="margin-bottom: 15px;">👨‍⚕️ Assinatura Principal (Esquerda)</h3>
+                <h3 style="margin-bottom: 15px">Assinatura Principal (Esquerda)</h3>
 
                 <div class="form-group">
                     <label>Tipo de Profissional:</label>
                     <div class="profession-selector" id="professionSelector1">
-                        <button type="button" class="profession-btn active" data-type="medico" data-register="CRM" onclick="selectProfession(1, this)">🩺 Médico</button>
-                        <button type="button" class="profession-btn" data-type="veterinario" data-register="CRMV" onclick="selectProfession(1, this)">🐾 Veterinário</button>
-                        <button type="button" class="profession-btn" data-type="dentista" data-register="CRO" onclick="selectProfession(1, this)">🦷 Dentista</button>
+                        <button type="button" class="profession-btn active" data-type="medico" data-register="CRM" onclick="selectProfession(1, this)">Médico</button>
+                        <button type="button" class="profession-btn" data-type="veterinario" data-register="CRMV" onclick="selectProfession(1, this)">Veterinário</button>
+                        <button type="button" class="profession-btn" data-type="dentista" data-register="CRO" onclick="selectProfession(1, this)">Dentista</button>
                     </div>
                 </div>
 
@@ -177,81 +244,89 @@
                 <div class="form-group">
                     <label for="doctorCRM" id="doctorCRMLabel">CRM com Estado:</label>
                     <input type="text" id="doctorCRM" placeholder="Ex: CRM 12345/SP">
-                    <div class="crm-formato-selector" id="crmFormatoSelector1" style="display:flex; gap:8px; margin-top:10px;">
+                    <div class="crm-formato-selector" id="crmFormatoSelector1" style="display: flex; gap: 8px; margin-top: 10px">
                         <button type="button" class="profession-btn active" data-formato="padrao" onclick="selecionarFormatoCRM(1, 'padrao', this)">Padrão (CRM: valor)</button>
                         <button type="button" class="profession-btn" data-formato="compacto" onclick="selecionarFormatoCRM(1, 'compacto', this)">Compacto (CRM/RS 45534)</button>
                     </div>
-                    <div class="helper-text" id="crmFormatoHelper1" style="margin-top:8px;">💡 Padrão: digite "12345/SP" → "CRM: 12345/SP". Compacto: digite "RS 45534" (sem barra) → "CRM/RS 45534"</div>
+                    <div class="helper-text" id="crmFormatoHelper1" style="margin-top: 8px">Padrão: digite "12345/SP" → "CRM: 12345/SP". Compacto: digite "RS 45534" (sem barra) → "CRM/RS 45534"</div>
                 </div>
 
-                <div class="checkbox-group" style="margin-bottom: 15px;">
+                <div class="checkbox-group" style="margin-bottom: 15px">
                     <input type="checkbox" id="addRQE1" onchange="toggleAddRQE(1, this.checked)">
-                    <label for="addRQE1" style="margin-bottom: 0;">➕ Adicionar RQE (Registro de Qualificação de Especialista)</label>
+                    <label for="addRQE1" style="margin-bottom: 0">Adicionar RQE (Registro de Qualificação de Especialista)</label>
                 </div>
                 <div class="form-group hidden" id="rqeGroup1">
                     <label for="doctorRQE">RQE com Estado:</label>
                     <input type="text" id="doctorRQE" placeholder="Ex: RQE 40499/SP">
-                    <div class="crm-formato-selector" id="rqeFormatoSelector1" style="display:flex; gap:8px; margin-top:10px;">
+                    <div class="crm-formato-selector" id="rqeFormatoSelector1" style="display: flex; gap: 8px; margin-top: 10px">
                         <button type="button" class="profession-btn active" data-formato="padrao" onclick="selecionarFormatoRQE(1, 'padrao', this)">Padrão (RQE: valor)</button>
                         <button type="button" class="profession-btn" data-formato="compacto" onclick="selecionarFormatoRQE(1, 'compacto', this)">Compacto (RQE/RS 40499)</button>
                     </div>
-                    <div class="helper-text" style="margin-top:8px;">💡 Padrão: digite "40499/SP" → "RQE: 40499/SP". Compacto: digite "RS 40499" (sem barra) → "RQE/RS 40499"</div>
+                    <div class="helper-text" style="margin-top: 8px">Padrão: digite "40499/SP" → "RQE: 40499/SP". Compacto: digite "RS 40499" (sem barra) → "RQE/RS 40499"</div>
                 </div>
+            </div>
+
+            <!-- Checkbox segunda assinatura -->
+            <div class="checkbox-group" style="margin-bottom: 25px">
+                <input type="checkbox" id="enableSecondSignature">
+                <label for="enableSecondSignature" style="margin-bottom: 0">
+                    Adicionar segunda assinatura (lado a lado)
+                </label>
             </div>
 
             <!-- Dados do profissional 2 (oculto por padrão) -->
             <div id="doctor2Section" class="hidden">
-                <h3 style="margin-bottom: 15px;">👨‍⚕️ Segunda Assinatura (Direita)</h3>
+                <h3 style="margin-bottom: 15px">Segunda Assinatura (Direita)</h3>
 
                 <!-- Toggle: modo normal vs modelo pronto -->
-                <div class="checkbox-group" style="margin-bottom: 18px;">
+                <div class="checkbox-group" style="margin-bottom: 18px">
                     <input type="checkbox" id="sig2ModeloPronto" onchange="toggleSig2Modo(this.checked)">
-                    <label for="sig2ModeloPronto" style="margin-bottom: 0;">
-                        ⚡ Inserir modelo pronto (PNG já processado — sem nome/CRM)
+                    <label for="sig2ModeloPronto" style="margin-bottom: 0">
+                        Inserir modelo pronto (PNG já processado — sem nome/CRM)
                     </label>
                 </div>
 
-                <div class="upload-section" style="margin-bottom: 20px;">
+                <div class="upload-section" style="margin-bottom: 20px">
                     <div class="file-input-wrapper">
-                        <label for="fileInput2" class="file-input-label" id="fileInput2Label">📁 Selecionar Segunda Assinatura</label>
+                        <label for="fileInput2" class="file-input-label" id="fileInput2Label">Selecionar Segunda Assinatura</label>
                         <input type="file" id="fileInput2" accept="image/*">
                     </div>
-                    <div id="fileName2" style="text-align: center; margin-top: 10px;"></div>
-                    <div id="imagePreviewContainer2" style="display: none; text-align: center;">
+                    <div id="fileName2" style="text-align: center; margin-top: 10px"></div>
+                    <div id="imagePreviewContainer2" style="display: none; text-align: center">
                         <img id="imagePreview2" class="image-preview" alt="Preview da segunda assinatura">
                     </div>
-                    <div style="text-align: center; margin-top: 15px;">
+                    <div style="text-align: center; margin-top: 15px">
                         <button class="btn btn-warning hidden" onclick="removeBackground2()" id="removeBgBtn2">
-                            🎨 Remover Fundo (Assinatura 2)
+                            Remover Fundo (Assinatura 2)
                         </button>
                     </div>
 
                     <!-- Slider de threshold do fundo - assinatura 2 -->
-                    <div id="bgThresholdSection2" class="hidden" style="margin-top: 18px; padding: 14px 18px; background: rgba(255,255,255,0.10); border-radius: 10px;">
-                        <label for="bgThreshold2" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px; font-size:13px;">
-                            <span>🎚️ Sensibilidade da remoção</span>
-                            <span id="bgThresholdValue2" style="font-weight:600; font-size:14px;">—</span>
+                    <div id="bgThresholdSection2" class="hidden" style="margin-top: 18px; padding: 14px 18px; border-radius: 10px">
+                        <label for="bgThreshold2" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px">
+                            <span>Sensibilidade da remoção</span>
+                            <span id="bgThresholdValue2" style="font-weight: 600; font-size: 14px">—</span>
                         </label>
                         <input type="range" id="bgThreshold2" min="5" max="120" value="35" step="1"
-                               style="width:100%;" oninput="bgThresholdAtualizar(2)">
-                        <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.6; margin-top:4px;">
+                               style="width: 100%" oninput="bgThresholdAtualizar(2)">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; opacity: 0.6; margin-top: 4px">
                             <span>Menos remoção</span>
                             <span>Mais remoção</span>
                         </div>
                     </div>
 
                     <!-- Hint modo pronto -->
-                    <div id="sig2ModeloHint" style="display:none; text-align:center; margin-top:10px; font-size:12px; opacity:0.75;">
-                        💡 Modelo pronto: a imagem será inserida diretamente no canvas sem texto abaixo. Filtros opcionais disponíveis.
+                    <div id="sig2ModeloHint" style="display: none; text-align: center; margin-top: 10px; font-size: 12px; opacity: 0.75">
+                        Modelo pronto: a imagem será inserida diretamente no canvas sem texto abaixo. Filtros opcionais disponíveis.
                     </div>
                 </div>
 
                 <!-- Tamanho da segunda assinatura (independente da assinatura 1) -->
                 <div class="form-group">
-                    <label>📐 Tamanho da Imagem da Assinatura 2: <span class="threshold-value" id="sigSize2Val">100%</span></label>
+                    <label>Tamanho da Imagem da Assinatura 2: <span class="threshold-value" id="sigSize2Val">100%</span></label>
                     <input type="range" id="sigSize2" min="20" max="200" value="100" step="5"
                         oninput="document.getElementById('sigSize2Val').textContent=this.value+'%'; sigRegenIfReady();">
-                    <div class="helper-text">💡 Ajusta só o tamanho da segunda assinatura, sem afetar a primeira (20% a 200%)</div>
+                    <div class="helper-text">Ajusta só o tamanho da segunda assinatura, sem afetar a primeira (20% a 200%)</div>
                 </div>
 
                 <!-- Campos nome/CRM (ocultos no modo modelo pronto) -->
@@ -259,9 +334,9 @@
                     <div class="form-group">
                         <label>Tipo de Profissional:</label>
                         <div class="profession-selector" id="professionSelector2">
-                            <button type="button" class="profession-btn active" data-type="medico" data-register="CRM" onclick="selectProfession(2, this)">🩺 Médico</button>
-                            <button type="button" class="profession-btn" data-type="veterinario" data-register="CRMV" onclick="selectProfession(2, this)">🐾 Veterinário</button>
-                            <button type="button" class="profession-btn" data-type="dentista" data-register="CRO" onclick="selectProfession(2, this)">🦷 Dentista</button>
+                            <button type="button" class="profession-btn active" data-type="medico" data-register="CRM" onclick="selectProfession(2, this)">Médico</button>
+                            <button type="button" class="profession-btn" data-type="veterinario" data-register="CRMV" onclick="selectProfession(2, this)">Veterinário</button>
+                            <button type="button" class="profession-btn" data-type="dentista" data-register="CRO" onclick="selectProfession(2, this)">Dentista</button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -271,48 +346,51 @@
                     <div class="form-group">
                         <label for="doctorCRM2" id="doctorCRM2Label">CRM com Estado:</label>
                         <input type="text" id="doctorCRM2" placeholder="Ex: CRM 67890/SP">
-                        <div class="crm-formato-selector" id="crmFormatoSelector2" style="display:flex; gap:8px; margin-top:10px;">
+                        <div class="crm-formato-selector" id="crmFormatoSelector2" style="display: flex; gap: 8px; margin-top: 10px">
                             <button type="button" class="profession-btn active" data-formato="padrao" onclick="selecionarFormatoCRM(2, 'padrao', this)">Padrão (CRM: valor)</button>
                             <button type="button" class="profession-btn" data-formato="compacto" onclick="selecionarFormatoCRM(2, 'compacto', this)">Compacto (CRM/RS 45534)</button>
                         </div>
-                        <div class="helper-text" id="crmFormatoHelper2" style="margin-top:8px;">💡 Padrão: digite "67890/SP" → "CRM: 67890/SP". Compacto: digite "RS 45534" (sem barra) → "CRM/RS 45534"</div>
+                        <div class="helper-text" id="crmFormatoHelper2" style="margin-top: 8px">Padrão: digite "67890/SP" → "CRM: 67890/SP". Compacto: digite "RS 45534" (sem barra) → "CRM/RS 45534"</div>
                     </div>
 
-                    <div class="checkbox-group" style="margin-bottom: 15px;">
+                    <div class="checkbox-group" style="margin-bottom: 15px">
                         <input type="checkbox" id="addRQE2" onchange="toggleAddRQE(2, this.checked)">
-                        <label for="addRQE2" style="margin-bottom: 0;">➕ Adicionar RQE (Registro de Qualificação de Especialista)</label>
+                        <label for="addRQE2" style="margin-bottom: 0">Adicionar RQE (Registro de Qualificação de Especialista)</label>
                     </div>
                     <div class="form-group hidden" id="rqeGroup2">
                         <label for="doctorRQE2">RQE com Estado:</label>
                         <input type="text" id="doctorRQE2" placeholder="Ex: RQE 40499/SP">
-                        <div class="crm-formato-selector" id="rqeFormatoSelector2" style="display:flex; gap:8px; margin-top:10px;">
+                        <div class="crm-formato-selector" id="rqeFormatoSelector2" style="display: flex; gap: 8px; margin-top: 10px">
                             <button type="button" class="profession-btn active" data-formato="padrao" onclick="selecionarFormatoRQE(2, 'padrao', this)">Padrão (RQE: valor)</button>
                             <button type="button" class="profession-btn" data-formato="compacto" onclick="selecionarFormatoRQE(2, 'compacto', this)">Compacto (RQE/RS 40499)</button>
                         </div>
-                        <div class="helper-text" style="margin-top:8px;">💡 Padrão: digite "40499/SP" → "RQE: 40499/SP". Compacto: digite "RS 40499" (sem barra) → "RQE/RS 40499"</div>
+                        <div class="helper-text" style="margin-top: 8px">Padrão: digite "40499/SP" → "RQE: 40499/SP". Compacto: digite "RS 40499" (sem barra) → "RQE/RS 40499"</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Tamanho da assinatura -->
+                                </section>
+                    <section class="card">
+                        <h3 class="card-titulo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Layout</h3>
+<!-- Tamanho da assinatura -->
             <div class="form-group">
-                <label>📐 Tamanho da Imagem da Assinatura: <span class="threshold-value" id="sigSizeVal">100%</span></label>
+                <label>Tamanho da Imagem da Assinatura: <span class="threshold-value" id="sigSizeVal">100%</span></label>
                 <input type="range" id="sigSize" min="20" max="200" value="100" step="5"
                     oninput="document.getElementById('sigSizeVal').textContent=this.value+'%'; sigRegenIfReady();">
-                <div class="helper-text">💡 Ajusta o tamanho da imagem dentro da assinatura (20% a 200%)</div>
+                <div class="helper-text">Ajusta o tamanho da imagem dentro da assinatura (20% a 200%)</div>
             </div>
 
             <!-- Espaçamento entre imagem e texto -->
             <div class="form-group">
-                <label>↕️ Espaçamento entre a Imagem e o Texto: <span class="threshold-value" id="sigGapVal">5px</span></label>
+                <label>↕Espaçamento entre a Imagem e o Texto: <span class="threshold-value" id="sigGapVal">5px</span></label>
                 <input type="range" id="sigGap" min="0" max="40" value="5" step="1"
                     oninput="document.getElementById('sigGapVal').textContent=this.value+'px'; sigRegenIfReady();">
-                <div class="helper-text">💡 Aumenta o espaço em branco entre a assinatura e o nome/CRM abaixo</div>
+                <div class="helper-text">Aumenta o espaço em branco entre a assinatura e o nome/CRM abaixo</div>
             </div>
 
             <!-- Seletor de fonte -->
             <div class="form-group">
-                <label for="fontSelector">🔤 Fonte da Assinatura:</label>
+                <label for="fontSelector">Fonte da Assinatura:</label>
                 <select id="fontSelector">
                     <option value="Arial">Arial (padrão)</option>
                     <option value="Times New Roman">Times New Roman</option>
@@ -323,7 +401,7 @@
             <!-- Frases extras -->
             <div class="checkbox-group">
                 <input type="checkbox" id="addExtraPhrase">
-                <label for="addExtraPhrase" style="margin-bottom: 0;">Adicionar frases extras</label>
+                <label for="addExtraPhrase" style="margin-bottom: 0">Adicionar frases extras</label>
             </div>
             <div class="form-group hidden" id="extraPhraseGroup">
                 <label for="extraPhrase">Frase adicional 1:</label>
@@ -334,70 +412,73 @@
                 <textarea id="extraPhrase2" placeholder="Ex: Médico Radiologista — será exibida entre o nome e o CRM" rows="2"></textarea>
             </div>
 
-            <!-- Loading -->
+                                </section>
+                </div>
+            </div>
+            <section class="card card-preview">
+                <h3 class="card-titulo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>Pré-visualização</h3>
+<!-- Loading -->
             <div class="loading" id="loading">
                 <div class="spinner"></div>
-                <p style="margin-top: 15px;" id="loadingText">Processando...</p>
+                <p style="margin-top: 15px" id="loadingText">Processando...</p>
             </div>
 
             <div id="messageContainer"></div>
 
             <!-- Botões -->
             <div class="buttons-container">
-                <button class="btn btn-primary" onclick="generateSignature()" id="generateBtn">✨ Gerar Assinatura</button>
-                <button class="btn btn-success hidden" onclick="downloadImage()" id="downloadBtn">💾 Baixar Assinatura</button>
+                <button class="btn btn-primary" onclick="generateSignature()" id="generateBtn">Gerar Assinatura</button>
+                <button class="btn btn-success hidden" onclick="downloadImage()" id="downloadBtn">Baixar Assinatura</button>
             </div>
 
             <!-- Canvas de preview -->
             <div class="preview-section">
-                <div id="canvasDragHint" style="display:none; text-align:center; font-size:12px; opacity:0.7; margin-bottom:6px;">
-                    🖱️ Arraste cada assinatura para reposicionar
+                <div id="canvasDragHint" style="display: none; text-align: center; font-size: 12px; opacity: 0.7; margin-bottom: 6px">
+                    Arraste cada assinatura para reposicionar
                 </div>
-                <div id="sig_undoredo_wrap" style="display:none; justify-content:center; gap:8px; margin-bottom:8px;">
+                <div id="sig_undoredo_wrap" style="display: none; justify-content: center; gap: 8px; margin-bottom: 8px">
                     <button id="sig_undo_btn" onclick="dragDesfazer()" disabled
-                        style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:white;
-                               border-radius:8px; padding:5px 14px; cursor:pointer; font-size:13px;"
-                        title="Desfazer último movimento (Ctrl+Z)">↩️ Desfazer</button>
+                        style="border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 13px"
+                        title="Desfazer último movimento (Ctrl+Z)">↩Desfazer</button>
                     <button id="sig_redo_btn" onclick="dragRefazer()" disabled
-                        style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:white;
-                               border-radius:8px; padding:5px 14px; cursor:pointer; font-size:13px;"
-                        title="Refazer (Ctrl+Y)">↪️ Refazer</button>
+                        style="border-radius: 8px; padding: 5px 14px; cursor: pointer; font-size: 13px"
+                        title="Refazer (Ctrl+Y)">↪Refazer</button>
                 </div>
-                <canvas id="previewCanvas" width="600" height="120" style="cursor:grab; display:block; margin:0 auto;"></canvas>
+                <canvas id="previewCanvas" width="600" height="120" style="cursor: grab; display: block; margin: 0 auto"></canvas>
             </div>
 
+                    </section>
         </div><!-- fim geral-panel-assinatura -->
-
         <!-- ── SUB-ABA: GERADOR DE SENHA ── -->
         <div id="geral-panel-senha" class="qb-panel">
 
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-                <button class="btn btn-secondary" style="margin: 0; padding: 10px 20px; font-size: 14px;"
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px">
+                <button class="btn btn-secondary" style="margin: 0; padding: 10px 20px; font-size: 14px"
                     onclick="document.getElementById('pwModal').classList.add('open')">
-                    🔑 Senhas Salvas (<span id="savedCountGeral">0</span>)
+                    Senhas Salvas (<span id="savedCountGeral">0</span>)
                 </button>
             </div>
 
             <div class="pw-card">
-                <h3>⚙️ Configurações</h3>
+                <h3>Configurações</h3>
                 <p class="subtitle">Gere senhas rápidas para uso individual.</p>
 
                 <div class="form-group">
-                    <label style="font-size: 14px; margin-bottom: 6px;">Nome do Usuário <span style="opacity:0.5;font-weight:400;">(opcional)</span></label>
+                    <label style="font-size: 14px; margin-bottom: 6px">Nome do Usuário <span style="opacity: 0.5; font-weight: 400">(opcional)</span></label>
                     <div class="pw-input-row">
-                        <input type="text" id="pwGeralNome" placeholder="Ex: João Silva" style="background: transparent; color: white;">
+                        <input type="text" id="pwGeralNome" placeholder="Ex: João Silva" style="background: transparent">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label style="font-size: 14px; margin-bottom: 6px;">E-mail <span style="opacity:0.5;font-weight:400;">(opcional)</span></label>
+                    <label style="font-size: 14px; margin-bottom: 6px">E-mail <span style="opacity: 0.5; font-weight: 400">(opcional)</span></label>
                     <div class="pw-input-row">
-                        <input type="text" id="pwGeralEmail" placeholder="Ex: joao.silva@empresa.com.br" style="background: transparent; color: white;">
+                        <input type="text" id="pwGeralEmail" placeholder="Ex: joao.silva@empresa.com.br" style="background: transparent">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label style="font-size: 14px; margin-bottom: 6px;">Prefixo da Senha</label>
+                    <label style="font-size: 14px; margin-bottom: 6px">Prefixo da Senha</label>
                     <div class="pw-input-row">
                         <input type="text" id="pwPrefix" value="Mobile" maxlength="20">
                         <button onclick="document.getElementById('pwPrefix').value='Mobile'" title="Restaurar padrão">
@@ -407,11 +488,15 @@
                             </svg>
                         </button>
                     </div>
+                    <div class="pw-prefix-chips">
+                        <button type="button" class="pw-prefix-chip" onclick="pwSetPrefix('pwPrefix', 'Mobile')">Mobile</button>
+                        <button type="button" class="pw-prefix-chip" onclick="pwSetPrefix('pwPrefix', 'Onelaudos')">Onelaudos</button>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <div class="pw-slider-row">
-                        <label style="font-size: 14px; margin-bottom: 0;">Quantidade de Senhas</label>
+                        <label style="font-size: 14px; margin-bottom: 0">Quantidade de Senhas</label>
                         <span class="pw-slider-val" id="pwQtyVal">1</span>
                     </div>
                     <input type="range" class="pw-range" id="pwQty" min="1" max="10" value="1"
@@ -420,7 +505,7 @@
 
                 <div class="form-group">
                     <div class="pw-slider-row">
-                        <label style="font-size: 14px; margin-bottom: 0;">Comprimento (depois do @)</label>
+                        <label style="font-size: 14px; margin-bottom: 0">Comprimento (depois do @)</label>
                         <span class="pw-slider-val" id="pwLenVal">6</span>
                     </div>
                     <input type="range" class="pw-range" id="pwLen" min="6" max="16" value="6"
@@ -443,7 +528,7 @@
                     </label>
                 </div>
 
-                <button class="pw-gen-btn" onclick="pwGerarSenhas()">🔑 Gerar Novas Senhas</button>
+                <button class="pw-gen-btn" onclick="pwGerarSenhas()">Gerar Novas Senhas</button>
             </div>
 
             <div id="pwResults">
@@ -457,13 +542,13 @@
         <div id="geral-panel-logo" class="qb-panel">
 
             <div class="info-box">
-                🖼️ <strong>Logo da Unidade:</strong> gera a imagem já no padrão 200x200 usado no painel da unidade.
+                <strong>Logo da Unidade:</strong> gera a imagem já no padrão 200x200 usado no painel da unidade.
                 <br><small>Importe a logo existente ou crie uma versão simples com o nome da unidade.</small>
             </div>
 
-            <div class="qb-tabs" style="margin-top:14px;">
-                <button class="qb-tab active" onclick="logoSwitchModo('import', this)">📤 Importar Logo</button>
-                <button class="qb-tab" onclick="logoSwitchModo('manual', this)">✍️ Criar Manual</button>
+            <div class="qb-tabs" style="margin-top: 14px">
+                <button class="qb-tab active" onclick="logoSwitchModo('import', this)">Importar Logo</button>
+                <button class="qb-tab" onclick="logoSwitchModo('manual', this)">Criar Manual</button>
             </div>
 
             <!-- MODO: IMPORTAR -->
@@ -471,14 +556,14 @@
 
                 <div class="upload-section">
                     <div class="file-input-wrapper">
-                        <label for="logoImportFile" class="file-input-label">📁 Selecionar Logo da Unidade</label>
+                        <label for="logoImportFile" class="file-input-label">Selecionar Logo da Unidade</label>
                         <input type="file" id="logoImportFile" accept="image/*" onchange="logoImportFileChange(event)">
                     </div>
-                    <div id="logoImportFileName" style="text-align:center; margin-top:10px;"></div>
+                    <div id="logoImportFileName" style="text-align: center; margin-top: 10px"></div>
                 </div>
 
-                <div class="form-group" style="margin-top:16px;">
-                    <label for="logoImportNome">Nome da Unidade <span style="opacity:0.5;font-weight:400;">(opcional, só usado no nome do arquivo)</span></label>
+                <div class="form-group" style="margin-top: 16px">
+                    <label for="logoImportNome">Nome da Unidade <span style="opacity: 0.5; font-weight: 400">(opcional, só usado no nome do arquivo)</span></label>
                     <input type="text" id="logoImportNome" placeholder="Ex: Digimax">
                 </div>
 
@@ -491,27 +576,25 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="logoImportBgColor">Cor de fundo <span style="opacity:0.5;font-weight:400;">(se não for transparente)</span></label><br>
+                    <label for="logoImportBgColor">Cor de fundo <span style="opacity: 0.5; font-weight: 400">(se não for transparente)</span></label><br>
                     <input type="color" id="logoImportBgColor" value="#ffffff" disabled oninput="logoRenderImportPreview()"
-                        style="width:60px; height:36px; padding:2px; border-radius:8px; border:1px solid rgba(255,255,255,0.3); cursor:pointer;">
+                        style="width: 60px; height: 36px; padding: 2px; border-radius: 8px; cursor: pointer">
                 </div>
 
                 <div class="form-group">
                     <label>Margem interna: <span class="threshold-value" id="logoImportPaddingVal">13px</span></label>
                     <input type="range" id="logoImportPadding" min="0" max="50" value="13" step="1"
                         oninput="document.getElementById('logoImportPaddingVal').textContent=this.value+'px'; logoRenderImportPreview();">
-                    <div class="helper-text">💡 Espaço entre a logo e a borda do quadrado 200x200</div>
+                    <div class="helper-text">Espaço entre a logo e a borda do quadrado 200x200</div>
                 </div>
 
-                <div style="text-align:center; margin:20px 0;">
+                <div style="text-align: center; margin: 20px 0">
                     <canvas id="logoImportCanvas" width="200" height="200"
-                        style="width:260px; height:260px; border-radius:10px; border:1px solid rgba(255,255,255,0.25);
-                               background-image: repeating-conic-gradient(#5a5a5a 0% 25%, #3f3f3f 0% 50%);
-                               background-size: 16px 16px;"></canvas>
+                        style="width: 260px; height: 260px; border-radius: 10px"></canvas>
                 </div>
 
-                <div style="text-align:center;">
-                    <button class="btn btn-success" onclick="logoDownloadImport()">💾 Baixar Logo 200x200</button>
+                <div style="text-align: center">
+                    <button class="btn btn-success" onclick="logoDownloadImport()">Baixar Logo 200x200</button>
                 </div>
 
             </div><!-- fim logo-modo-import -->
@@ -535,47 +618,48 @@
                 <div class="form-group">
                     <label for="logoManualBgColor">Cor de fundo</label><br>
                     <input type="color" id="logoManualBgColor" value="#11998e" oninput="logoRenderManualPreview()"
-                        style="width:60px; height:36px; padding:2px; border-radius:8px; border:1px solid rgba(255,255,255,0.3); cursor:pointer;">
-                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-                        <button type="button" onclick="logoManualSelecionarCor('#11998e')" title="Teal" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#11998e;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#2b6cb0')" title="Azul" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#2b6cb0;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#7c3aed')" title="Roxo" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#7c3aed;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#dc2626')" title="Vermelho" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#dc2626;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#ea580c')" title="Laranja" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#ea580c;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#16a34a')" title="Verde" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#16a34a;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#0f172a')" title="Marinho" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#0f172a;cursor:pointer;"></button>
-                        <button type="button" onclick="logoManualSelecionarCor('#64748b')" title="Cinza" style="width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:#64748b;cursor:pointer;"></button>
+                        style="width: 60px; height: 36px; padding: 2px; border-radius: 8px; cursor: pointer">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px">
+                        <button type="button" onclick="logoManualSelecionarCor('#11998e')" title="Teal" style="width: 28px; height: 28px; border-radius: 6px; background: #11998e; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#2b6cb0')" title="Azul" style="width: 28px; height: 28px; border-radius: 6px; background: #2b6cb0; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#7c3aed')" title="Roxo" style="width: 28px; height: 28px; border-radius: 6px; background: #7c3aed; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#dc2626')" title="Vermelho" style="width: 28px; height: 28px; border-radius: 6px; background: #dc2626; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#ea580c')" title="Laranja" style="width: 28px; height: 28px; border-radius: 6px; background: #ea580c; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#16a34a')" title="Verde" style="width: 28px; height: 28px; border-radius: 6px; background: #16a34a; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#0f172a')" title="Marinho" style="width: 28px; height: 28px; border-radius: 6px; background: #0f172a; cursor: pointer"></button>
+                        <button type="button" onclick="logoManualSelecionarCor('#64748b')" title="Cinza" style="width: 28px; height: 28px; border-radius: 6px; background: #64748b; cursor: pointer"></button>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label>Cor do texto</label>
-                    <div style="display:flex; gap:16px; align-items:center; margin-top:6px;">
-                        <label style="display:flex; align-items:center; gap:6px; font-weight:400; cursor:pointer;">
+                    <div style="display: flex; gap: 16px; align-items: center; margin-top: 6px">
+                        <label style="display: flex; align-items: center; gap: 6px; font-weight: 400; cursor: pointer">
                             <input type="radio" name="logoManualCorTexto" value="auto" checked onchange="logoManualCorModoChange()"> Automática (contraste)
                         </label>
-                        <label style="display:flex; align-items:center; gap:6px; font-weight:400; cursor:pointer;">
+                        <label style="display: flex; align-items: center; gap: 6px; font-weight: 400; cursor: pointer">
                             <input type="radio" name="logoManualCorTexto" value="custom" onchange="logoManualCorModoChange()"> Personalizada
                         </label>
                     </div>
-                    <div id="logoManualTextColorWrap" style="display:none; margin-top:10px;">
+                    <div id="logoManualTextColorWrap" style="display: none; margin-top: 10px">
                         <input type="color" id="logoManualTextColor" value="#ffffff" oninput="logoRenderManualPreview()"
-                            style="width:60px; height:36px; padding:2px; border-radius:8px; border:1px solid rgba(255,255,255,0.3); cursor:pointer;">
+                            style="width: 60px; height: 36px; padding: 2px; border-radius: 8px; cursor: pointer">
                     </div>
                 </div>
 
-                <div style="text-align:center; margin:20px 0;">
+                <div style="text-align: center; margin: 20px 0">
                     <canvas id="logoManualCanvas" width="200" height="200"
-                        style="width:260px; height:260px; border-radius:10px; border:1px solid rgba(255,255,255,0.25);"></canvas>
+                        style="width: 260px; height: 260px; border-radius: 10px"></canvas>
                 </div>
 
-                <div style="text-align:center;">
-                    <button class="btn btn-success" onclick="logoDownloadManual()">💾 Baixar Logo 200x200</button>
+                <div style="text-align: center">
+                    <button class="btn btn-success" onclick="logoDownloadManual()">Baixar Logo 200x200</button>
                 </div>
 
             </div><!-- fim logo-modo-manual -->
 
         </div><!-- fim geral-panel-logo -->
+
 
     </div>
 </div>
@@ -586,22 +670,23 @@
 <div class="pw-modal-overlay" id="pwModal" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="pw-modal">
         <div class="pw-modal-header">
-            <h3>👥 Usuários Salvos</h3>
+            <h3>Usuários Salvos</h3>
             <button onclick="document.getElementById('pwModal').classList.remove('open')">×</button>
         </div>
         <div class="pw-user-list" id="pwUserList">
             <div class="pw-empty">Nenhum usuário salvo ainda.</div>
         </div>
-        <div class="pw-modal-actions" id="pwModalActions" style="display:none;">
+        <div class="pw-modal-actions" id="pwModalActions" style="display: none">
             <button class="pw-modal-btn pw-btn-credenciais" onclick="pwCopiarCredenciais()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Copiar Credenciais
             </button>
             <div class="pw-portal-selector">
-                <span class="pw-portal-label">🌐 Portal da mensagem:</span>
+                <span class="pw-portal-label">Portal da mensagem:</span>
                 <div class="pw-portal-btns">
-                    <button class="pw-portal-btn active" onclick="pwSelecionarPortal('mobilemed', this)">🏥 MobileMed</button>
-                    <button class="pw-portal-btn" onclick="pwSelecionarPortal('mobilemedvet', this)">🐾 MobilemedVet</button>
+                    <button class="pw-portal-btn active" onclick="pwSelecionarPortal('mobilemed', this)">MobileMed</button>
+                    <button class="pw-portal-btn" onclick="pwSelecionarPortal('mobilemedvet', this)">MobilemedVet</button>
+                    <button class="pw-portal-btn" onclick="pwSelecionarPortal('onelaudos', this)">Onelaudos</button>
                 </div>
                 <input type="hidden" id="pwPortalSelect" value="mobilemed">
             </div>
@@ -623,45 +708,45 @@
             <button class="pw-modal-msg-toggle" onclick="pwToggleMensagemEditor()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 Personalizar Mensagem
-                <span id="pwMsgToggleIcon" style="margin-left: auto;">▼</span>
+                <span id="pwMsgToggleIcon" style="margin-left: auto">▼</span>
             </button>
-            <div id="pwMensagemEditor" style="display:none; margin-top: 10px;">
-                <div style="display:flex; gap:8px; margin-bottom:8px;">
-                    <button class="pw-modal-btn pw-btn-mensagem" style="flex:1; font-size:11px;" onclick="pwCarregarMensagemPadrao()">
+            <div id="pwMensagemEditor" style="display: none; margin-top: 10px">
+                <div style="display: flex; gap: 8px; margin-bottom: 8px">
+                    <button class="pw-modal-btn pw-btn-mensagem" style="flex: 1; font-size: 11px" onclick="pwCarregarMensagemPadrao()">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                         Carregar mensagem padrão
                     </button>
-                    <button class="pw-modal-btn pw-btn-credenciais" style="flex:1; font-size:11px;" onclick="pwLimparMensagem()">
+                    <button class="pw-modal-btn pw-btn-credenciais" style="flex: 1; font-size: 11px" onclick="pwLimparMensagem()">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
                         Limpar
                     </button>
                 </div>
                 <textarea id="pwMensagemCustom" rows="7"
                     placeholder="Digite sua mensagem personalizada aqui...&#10;&#10;Use {email} e {senha} para inserir os dados do usuário automaticamente."
-                    style="width:100%; background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:8px; padding:10px; font-size:12px; font-family:'Segoe UI',sans-serif; resize:vertical; outline:none; line-height:1.5;"></textarea>
-                <div style="font-size:11px; opacity:0.6; margin-top:6px; font-style:italic;">
-                    💡 Use <strong>{email}</strong> e <strong>{senha}</strong> na mensagem — serão substituídos pelos dados de cada usuário ao copiar.
+                    style="width: 100%; border-radius: 8px; padding: 10px; font-size: 12px; resize: vertical; outline: none; line-height: 1.5"></textarea>
+                <div style="font-size: 11px; opacity: 0.6; margin-top: 6px; font-style: italic">
+                    Use <strong>{email}</strong> e <strong>{senha}</strong> na mensagem — serão substituídos pelos dados de cada usuário ao copiar.
                 </div>
-                <button class="pw-modal-btn pw-btn-exportcsv" style="width:100%; margin-top:10px;" onclick="pwCopiarMensagemCustom()">
+                <button class="pw-modal-btn pw-btn-exportcsv" style="width: 100%; margin-top: 10px" onclick="pwCopiarMensagemCustom()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     Copiar Mensagem Personalizada
                 </button>
             </div>
         </div>
 
-        <div class="pw-modal-msg-section" id="pwMsgSection" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:13px; font-weight:600;">✉️ Mensagem personalizada</span>
-                <div style="display:flex; gap:6px;">
-                    <button class="pw-msg-action-btn" onclick="pwCarregarMensagemPadrao()" title="Carregar mensagem padrão">📋 Padrão</button>
-                    <button class="pw-msg-action-btn" onclick="document.getElementById('pwMsgEditor').value=''" title="Limpar">🗑️ Limpar</button>
+        <div class="pw-modal-msg-section" id="pwMsgSection" style="display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+                <span style="font-size: 13px; font-weight: 600">Mensagem personalizada</span>
+                <div style="display: flex; gap: 6px">
+                    <button class="pw-msg-action-btn" onclick="pwCarregarMensagemPadrao()" title="Carregar mensagem padrão">Padrão</button>
+                    <button class="pw-msg-action-btn" onclick="document.getElementById('pwMsgEditor').value=''" title="Limpar">Limpar</button>
                 </div>
             </div>
             <textarea id="pwMsgEditor" rows="7"
                 placeholder="Digite sua mensagem personalizada aqui...&#10;&#10;Use {email} e {senha} para inserir os dados automaticamente."
-                style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 12px; font-size: 13px; width: 100%; resize: vertical; font-family: 'Segoe UI', sans-serif; outline: none; line-height: 1.5;"></textarea>
-            <div style="font-size:11px; opacity:0.6; margin-top:6px;">
-                💡 Use <strong>{nome}</strong>, <strong>{email}</strong> e <strong>{senha}</strong> — serão substituídos pelos dados de cada usuário.
+                style="border-radius: 10px; padding: 12px; font-size: 13px; width: 100%; resize: vertical; outline: none; line-height: 1.5"></textarea>
+            <div style="font-size: 11px; opacity: 0.6; margin-top: 6px">
+                Use <strong>{nome}</strong>, <strong>{email}</strong> e <strong>{senha}</strong> — serão substituídos pelos dados de cada usuário.
             </div>
         </div>
 
@@ -670,48 +755,49 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 Importar CSV / Excel
             </label>
-            <input type="file" id="pwImportFile" accept=".csv,.xlsx,.xls" style="display:none;" onchange="pwImportarArquivo(this)">
-            <span id="pwImportInfo" style="font-size:12px; opacity:0.7;"></span>
+            <input type="file" id="pwImportFile" accept=".csv,.xlsx,.xls" style="display: none" onchange="pwImportarArquivo(this)">
+            <span id="pwImportInfo" style="font-size: 12px; opacity: 0.7"></span>
         </div>
-        <div style="font-size:11px; opacity:0.5; margin-top:6px; font-style:italic; padding: 0 2px;">
-            💡 CSV esperado: colunas <strong>Nome</strong> e <strong>Email</strong> — senha gerada automaticamente.
+        <div style="font-size: 11px; opacity: 0.5; margin-top: 6px; font-style: italic; padding: 0 2px">
+            CSV esperado: colunas <strong>Nome</strong> e <strong>Email</strong> — senha gerada automaticamente.
         </div>
     </div>
 </div>
 
+
 <!-- ========================================
-     ABA 2: SUPORTE
+     PAINEL: SUPORTE
      ======================================== -->
 <div id="tab-suporte" class="tab-panel">
     <div class="container">
-        <h2>🛠️ Suporte</h2>
-
-        <!-- Sub-abas internas -->
-        <div class="qb-tabs" style="justify-content:center; flex-wrap:wrap;">
-            <button class="qb-tab active" onclick="suporteSwitchTab('comandos', this)">💻 Comandos</button>
-            <button class="qb-tab" onclick="suporteSwitchTab('storage', this)">🗂️ Storage</button>
-            <button class="qb-tab" onclick="suporteSwitchTab('cecho', this)">📡 C-ECHO</button>
-            <button class="qb-tab" onclick="suporteSwitchTab('ia', this)">🤖 Diagnóstico IA</button>
-            <button class="qb-tab" onclick="suporteSwitchTab('dicom', this)">🔬 DICOM Inspector</button>
-            <button class="qb-tab" onclick="suporteSwitchTab('dicomcriar', this)">🧪 Gerar DICOM</button>
-        </div>
-
+        <header class="painel-hero">
+            <div class="hero-topo">
+                <span class="hero-crumb">Início › Suporte › <strong class="crumb-atual">Comandos</strong></span>
+                <span class="hero-acoes">
+                    <span class="hero-marca"><img src="img/logo-mobilemed-branca.png" alt="mobilemed"><span>Tools</span></span>
+                    <button type="button" class="tema-toggle" onclick="alternarTema()" aria-label="Alternar tema claro/escuro" title="Alternar tema"><span class="tema-ic-lua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="tema-ic-sol"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+                </span>
+            </div>
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>Suporte</h2>
+            <p class="hero-sub">Comandos, storages, testes DICOM e diagnóstico</p>
+        </header>
+        <div class="qb-tabs painel-tabs"><button class="qb-tab active" data-sub="comandos" data-label="Comandos" onclick="suporteSwitchTab('comandos', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><span>Comandos</span></button><button class="qb-tab" data-sub="storage" data-label="Storage" onclick="suporteSwitchTab('storage', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Storage</span></button><button class="qb-tab" data-sub="cecho" data-label="C-ECHO" onclick="suporteSwitchTab('cecho', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>C-ECHO</span></button><button class="qb-tab" data-sub="ia" data-label="Diagnóstico IA" onclick="suporteSwitchTab('ia', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg><span>Diagnóstico IA</span></button><button class="qb-tab" data-sub="dicom" data-label="DICOM Inspector" onclick="suporteSwitchTab('dicom', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M11 17a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM13 16.5l2 2"/></svg><span>DICOM Inspector</span></button><button class="qb-tab" data-sub="dicomcriar" data-label="Gerar DICOM" onclick="suporteSwitchTab('dicomcriar', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 19l-6-10V3M7 14h10"/></svg><span>Gerar DICOM</span></button></div>
         <!-- ── SUB-ABA: COMANDOS ── -->
         <div id="suporte-panel-comandos" class="qb-panel active">
 
             <div class="cmd-top-bar">
                 <div class="cmd-os-selector">
-                    <button class="cmd-os-btn active" onclick="cmdSwitchOS('windows', this)">🪟 Windows</button>
-                    <button class="cmd-os-btn" onclick="cmdSwitchOS('linux', this)">🐧 Linux / Mac</button>
+                    <button class="cmd-os-btn active" onclick="cmdSwitchOS('windows', this)">Windows</button>
+                    <button class="cmd-os-btn" onclick="cmdSwitchOS('linux', this)">Linux / Mac</button>
                 </div>
                 <div class="cmd-search-box">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input type="text" id="cmdSearch" placeholder="Buscar comando..." oninput="cmdFiltrar(this.value)" autocomplete="off">
-                    <button id="cmdSearchClear" onclick="cmdLimparBusca()" style="display:none;">✕</button>
+                    <button id="cmdSearchClear" onclick="cmdLimparBusca()" style="display: none"></button>
                 </div>
             </div>
 
-            <div id="cmdSearchResults" style="display:none;"></div>
+            <div id="cmdSearchResults" style="display: none"></div>
 
             <div id="cmd-os-windows" class="cmd-os-panel active">
                 <div id="cmd-windows-list"></div>
@@ -730,7 +816,7 @@
                 <div class="storage-search-box">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input type="text" id="storageSearch" placeholder="Buscar grupo..." oninput="storageFiltrar(this.value)" autocomplete="off">
-                    <button id="storageSearchClear" onclick="storageLimparBusca()" style="display:none;">✕</button>
+                    <button id="storageSearchClear" onclick="storageLimparBusca()" style="display: none"></button>
                 </div>
                 <span id="storageCount" class="storage-count">10 grupos</span>
             </div>
@@ -743,7 +829,7 @@
         <div id="suporte-panel-cecho" class="qb-panel">
             <div class="cecho-wrap">
                 <div class="cecho-info-box">
-                    📡 <strong>Gerador de C-ECHO</strong> — Monte e copie o comando de teste de conectividade DICOM para dcm4che, DCMTK ou PowerShell.
+                    <strong>Gerador de C-ECHO</strong> — Monte e copie o comando de teste de conectividade DICOM para dcm4che, DCMTK ou PowerShell.
                 </div>
                 <div class="cecho-card">
                     <div class="cecho-grid">
@@ -783,7 +869,7 @@
 
             <div class="ia-wrap">
                 <div class="ia-info-box">
-                    🤖 <strong>Diagnóstico IA</strong> — Descreva o problema do cliente e receba um roteiro de diagnóstico especializado em PACS/Mobilemed.
+                    <strong>Diagnóstico IA</strong> — Descreva o problema do cliente e receba um roteiro de diagnóstico especializado em PACS/Mobilemed.
                 </div>
 
                 <div class="ia-messages" id="ia_messages">
@@ -810,7 +896,7 @@
                 </div>
 
                 <div class="ia-actions">
-                    <button class="ia-clear-btn" onclick="iaLimpar()">🗑️ Limpar conversa</button>
+                    <button class="ia-clear-btn" onclick="iaLimpar()">Limpar conversa</button>
                 </div>
             </div>
 
@@ -820,69 +906,63 @@
         <div id="suporte-panel-dicom" class="qb-panel">
             <div class="dcm-wrap">
                 <div class="cecho-info-box">
-                    🔬 <strong>DICOM Inspector</strong> — Importe um arquivo <code>.dcm</code> para extrair todos os metadados: paciente, estudo, equipamento, UIDs e Transfer Syntax. Nenhum dado sai do seu computador.
+                    <strong>DICOM Inspector</strong> — Importe um arquivo <code>.dcm</code> para extrair todos os metadados: paciente, estudo, equipamento, UIDs e Transfer Syntax. Nenhum dado sai do seu computador.
                 </div>
                 <div class="dcm-dropzone" id="dcm_dropzone"
                     ondragover="event.preventDefault(); this.classList.add('dragover')"
                     ondragleave="this.classList.remove('dragover')"
                     ondrop="event.preventDefault(); this.classList.remove('dragover'); dcmLerArquivo({files: event.dataTransfer.files})"
                     onclick="document.getElementById('dcm_file_input').click()">
-                    <div class="dcm-dropzone-icon">🗂️</div>
+                    <div class="dcm-dropzone-icon"></div>
                     <div class="dcm-dropzone-title">Arraste um arquivo .dcm aqui</div>
                     <div class="dcm-dropzone-sub">ou clique para selecionar</div>
                     <div class="dcm-upload-row">
                         <label class="dcm-upload-btn" onclick="event.stopPropagation(); document.getElementById('dcm_file_input').click()">
-                            📂 Selecionar arquivo .dcm
+                            Selecionar arquivo .dcm
                         </label>
-                        <button class="dcm-clear-btn" onclick="event.stopPropagation(); dcmLimpar()">✕ Limpar</button>
+                        <button class="dcm-clear-btn" onclick="event.stopPropagation(); dcmLimpar()">Limpar</button>
                     </div>
                 </div>
-                <input type="file" id="dcm_file_input" accept=".dcm,.DCM" style="display:none;" onchange="dcmLerArquivo(this)">
+                <input type="file" id="dcm_file_input" accept=".dcm,.DCM" style="display: none" onchange="dcmLerArquivo(this)">
                 <div id="dcm_status" class="dcm-status"></div>
                 <div id="dcm_resultado"></div>
 
                 <!-- Busca de tags — aparece após carregar arquivo -->
-                <div id="dcm_search_wrap" style="display:none; margin-top:18px;">
-                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
-                        <div style="position:relative; flex:1;">
+                <div id="dcm_search_wrap" style="display: none; margin-top: 18px">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px">
+                        <div style="position: relative; flex: 1">
                             <input id="dcm_search_input" type="text"
-                                placeholder="🔍 Buscar tag por nome ou código (ex: Patient Name ou 0010,0010)..."
+                                placeholder="Buscar tag por nome ou código (ex: Patient Name ou 0010,0010)..."
                                 oninput="dcmFiltrarTags(this.value)"
-                                style="width:100%; background:rgba(255,255,255,0.13); color:white;
-                                       border:1px solid rgba(255,255,255,0.3); border-radius:10px;
-                                       padding:10px 36px 10px 14px; font-size:13px; outline:none; box-sizing:border-box;">
+                                style="width: 100%; border-radius: 10px; padding: 10px 36px 10px 14px; font-size: 13px; outline: none; box-sizing: border-box">
                             <button id="dcm_search_clear" onclick="dcmLimparBuscaTags()"
-                                style="display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%);
-                                       background:none; border:none; color:white; cursor:pointer; font-size:16px; opacity:0.6;">✕</button>
+                                style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; opacity: 0.6"></button>
                         </div>
-                        <span id="dcm_search_count" style="font-size:12px; opacity:0.6; white-space:nowrap;"></span>
+                        <span id="dcm_search_count" style="font-size: 12px; opacity: 0.6; white-space: nowrap"></span>
                     </div>
                     <div id="dcm_search_results"></div>
                 </div>
                 <!-- Comparação de dois arquivos DICOM -->
-                <div id="dcm_comp_section" style="margin-top:24px; display:none;">
-                    <div style="font-weight:600; font-size:14px; margin-bottom:12px;">🔀 Comparar com outro arquivo .dcm</div>
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                        <label style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
-                                      color:white; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:13px;">
-                            📂 Selecionar arquivo 2
-                            <input type="file" id="dcm_comp_file_input" accept=".dcm,.DCM" style="display:none;"
+                <div id="dcm_comp_section" style="margin-top: 24px; display: none">
+                    <div style="font-weight: 600; font-size: 14px; margin-bottom: 12px">Comparar com outro arquivo .dcm</div>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+                        <label style="border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px">
+                            Selecionar arquivo 2
+                            <input type="file" id="dcm_comp_file_input" accept=".dcm,.DCM" style="display: none"
                                 onchange="dcmLerArquivo2(this)">
                         </label>
-                        <span id="dcm_comp_status" style="font-size:12px; opacity:0.65;"></span>
+                        <span id="dcm_comp_status" style="font-size: 12px; opacity: 0.65"></span>
                         <button id="dcm_comp_btn" onclick="dcmComparar()" disabled
-                            style="background:rgba(250,204,21,0.18); border:1px solid rgba(250,204,21,0.4);
-                                   color:white; border-radius:8px; padding:7px 16px; cursor:pointer; font-size:13px; margin-left:auto;">
-                            🔀 Comparar
+                            style="border-radius: 8px; padding: 7px 16px; cursor: pointer; font-size: 13px; margin-left: auto">
+                            Comparar
                         </button>
                         <button onclick="dcmLimparComparacao()"
-                            style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);
-                                   color:white; border-radius:8px; padding:7px 12px; cursor:pointer; font-size:13px;">
-                            ✕ Limpar
+                            style="border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px">
+                            Limpar
                         </button>
                     </div>
-                    <div id="dcm_comp_wrap" style="display:none;">
-                        <div id="dcm_comp_resumo" style="margin-bottom:10px; font-size:13px;"></div>
+                    <div id="dcm_comp_wrap" style="display: none">
+                        <div id="dcm_comp_resumo" style="margin-bottom: 10px; font-size: 13px"></div>
                         <div id="dcm_comp_resultado"></div>
                     </div>
                 </div>
@@ -893,7 +973,7 @@
         <div id="suporte-panel-dicomcriar" class="qb-panel">
             <div class="dcm-wrap">
                 <div class="cecho-info-box">
-                    🧪 <strong>Gerador de DICOM de Teste</strong> — cria um arquivo <code>.dcm</code> sintético (imagem em branco/padrão + metadados fictícios) para testar envio ao PACS, sem usar dado real de paciente. SOP Class: Secondary Capture Image Storage.
+                    <strong>Gerador de DICOM de Teste</strong> — cria um arquivo <code>.dcm</code> sintético (imagem em branco/padrão + metadados fictícios) para testar envio ao PACS, sem usar dado real de paciente. SOP Class: Secondary Capture Image Storage.
                 </div>
 
                 <div class="qb-block">
@@ -939,7 +1019,7 @@
                     <div class="form-group">
                         <label for="dcmCriarAccession">Accession Number</label>
                         <div class="pw-input-row">
-                            <input type="text" id="dcmCriarAccession" style="background:transparent;color:white;">
+                            <input type="text" id="dcmCriarAccession" style="background: transparent">
                             <button onclick="dcmGerarAccession()" title="Gerar novo número">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
@@ -999,45 +1079,49 @@
                             <option value="1024">1024x1024</option>
                         </select>
                     </div>
-                    <div style="text-align:center; margin:16px 0;">
+                    <div style="text-align: center; margin: 16px 0">
                         <canvas id="dcmCriarPreview" width="150" height="150"
-                            style="width:150px; height:150px; border-radius:8px; border:1px solid rgba(255,255,255,0.25);"></canvas>
+                            style="width: 150px; height: 150px; border-radius: 8px"></canvas>
                     </div>
                 </div>
 
-                <div style="text-align:center; margin:20px 0;">
-                    <button class="btn btn-success" onclick="dcmCriarGerarArquivo()">🧪 Gerar Arquivo DICOM</button>
+                <div style="text-align: center; margin: 20px 0">
+                    <button class="btn btn-success" onclick="dcmCriarGerarArquivo()">Gerar Arquivo DICOM</button>
                 </div>
 
-                <div id="dcmCriarInfoGerado" style="display:none;"></div>
+                <div id="dcmCriarInfoGerado" style="display: none"></div>
             </div>
         </div><!-- fim suporte-panel-dicomcriar -->
+
 
     </div>
 </div>
 
 <!-- ========================================
-     ABA 3: IMPLANTAÇÃO
+     PAINEL: IMPLANTAÇÃO
      ======================================== -->
 <div id="tab-query" class="tab-panel">
     <div class="container">
-        <h2>🚀 Implantação</h2>
-
-        <div class="qb-tabs">
-            <button class="qb-tab active" onclick="implantacaoSwitchTab('querybuilder', this)">🗄️ Query Builder</button>
-            <button class="qb-tab" onclick="implantacaoSwitchTab('geradorimp', this)">🔐 Gerador de Implantação</button>
-            <button class="qb-tab" onclick="implantacaoSwitchTab('planilha', this)">📋 Planilha de Implantação</button>
-            <button class="qb-tab" onclick="implantacaoSwitchTab('xmlvalidador', this)">🧾 Validador de XML</button>
-        </div>
-
+        <header class="painel-hero">
+            <div class="hero-topo">
+                <span class="hero-crumb">Início › Implantação › <strong class="crumb-atual">Query Builder</strong></span>
+                <span class="hero-acoes">
+                    <span class="hero-marca"><img src="img/logo-mobilemed-branca.png" alt="mobilemed"><span>Tools</span></span>
+                    <button type="button" class="tema-toggle" onclick="alternarTema()" aria-label="Alternar tema claro/escuro" title="Alternar tema"><span class="tema-ic-lua"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="tema-ic-sol"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button>
+                </span>
+            </div>
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>Implantação</h2>
+            <p class="hero-sub">Queries, credenciais em lote, planilha e XML</p>
+        </header>
+        <div class="qb-tabs painel-tabs"><button class="qb-tab active" data-sub="querybuilder" data-label="Query Builder" onclick="implantacaoSwitchTab('querybuilder', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span>Query Builder</span></button><button class="qb-tab" data-sub="geradorimp" data-label="Gerador de Implantação" onclick="implantacaoSwitchTab('geradorimp', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Gerador de Implantação</span></button><button class="qb-tab" data-sub="planilha" data-label="Planilha de Implantação" onclick="implantacaoSwitchTab('planilha', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg><span>Planilha de Implantação</span></button><button class="qb-tab" data-sub="xmlvalidador" data-label="Validador de XML" onclick="implantacaoSwitchTab('xmlvalidador', this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4"/></svg><span>Validador de XML</span></button></div>
         <!-- ── SUB-ABA: QUERY BUILDER ── -->
         <div id="implantacao-panel-querybuilder" class="qb-panel active">
 
-        <div class="qb-tabs" id="qb-inner-tabs" style="margin-top: 4px;">
-            <button class="qb-tab active" onclick="qbSwitchTab('builder', this)">🔧 Builder</button>
-            <button class="qb-tab" onclick="qbSwitchTab('salvas', this)">💾 Salvas (<span id="qbSalvasCount">0</span>)</button>
-            <button class="qb-tab" onclick="qbSwitchTab('historico', this)">🕐 Histórico</button>
-            <button class="qb-tab" onclick="qbSwitchTab('conexao', this)">🔌 Conexão</button>
+        <div class="qb-tabs" id="qb-inner-tabs" style="margin-top: 4px">
+            <button class="qb-tab active" onclick="qbSwitchTab('builder', this)">Builder</button>
+            <button class="qb-tab" onclick="qbSwitchTab('salvas', this)">Salvas (<span id="qbSalvasCount">0</span>)</button>
+            <button class="qb-tab" onclick="qbSwitchTab('historico', this)">Histórico</button>
+            <button class="qb-tab" onclick="qbSwitchTab('conexao', this)">Conexão</button>
         </div>
 
         <div id="qb-panel-builder" class="qb-panel active">
@@ -1057,9 +1141,9 @@
                 <div class="qb-block-label">FILTROS WHERE <span class="qb-block-hint">— clique para adicionar condição</span></div>
                 <div class="qb-chips" id="qbWhereChips"></div>
                 <div id="qbActiveFilters"></div>
-                <div style="margin-top: 10px;">
+                <div style="margin-top: 10px">
                     <button class="qb-today-btn" onclick="qbAddTodayFilter()">
-                        📅 Filtrar por hoje (STUDY_DATE = hoje)
+                        Filtrar por hoje (STUDY_DATE = hoje)
                     </button>
                 </div>
             </div>
@@ -1085,8 +1169,8 @@
 
         <div id="qb-panel-salvas" class="qb-panel">
             <div class="qb-search-row">
-                <input type="text" id="qbSalvasSearch" placeholder="🔍 Buscar..." oninput="qbFiltrarSalvas()">
-                <button class="qb-action-btn qb-action-danger" onclick="qbLimparTodasSalvas()" id="qbBtnLimparSalvas" style="display:none;">🗑️ Limpar</button>
+                <input type="text" id="qbSalvasSearch" placeholder="Buscar..." oninput="qbFiltrarSalvas()">
+                <button class="qb-action-btn qb-action-danger" onclick="qbLimparTodasSalvas()" id="qbBtnLimparSalvas" style="display: none">Limpar</button>
             </div>
             <div id="qbSalvasList"></div>
         </div>
@@ -1096,7 +1180,7 @@
                 <div class="qb-block-label">BANCO DE DADOS <span class="qb-block-hint">— selecione para ver o formato da string</span></div>
                 <div class="qb-db-chips" id="qbConnDbChips"></div>
             </div>
-            <div id="qbConnForm" class="qb-conn-form" style="display:none;">
+            <div id="qbConnForm" class="qb-conn-form" style="display: none">
                 <div class="qb-conn-grid">
                     <div class="qb-conn-field">
                         <label class="qb-conn-label">Host / IP</label>
@@ -1125,15 +1209,15 @@
                             </button>
                         </div>
                     </div>
-                    <div class="qb-conn-field qb-conn-field-sm" id="qbConnInstanceWrap" style="display:none;">
-                        <label class="qb-conn-label">Instância <span style="opacity:0.5;font-weight:400;">(SQL Server)</span></label>
+                    <div class="qb-conn-field qb-conn-field-sm" id="qbConnInstanceWrap" style="display: none">
+                        <label class="qb-conn-label">Instância <span style="opacity: 0.5; font-weight: 400">(SQL Server)</span></label>
                         <input type="text" id="qbConnInstance" class="qb-conn-input" placeholder="Ex: SQLEXPRESS" oninput="qbGerarConexao()">
                     </div>
                 </div>
-                <div class="qb-block" style="margin-top: 20px;">
+                <div class="qb-block" style="margin-top: 20px">
                     <div class="qb-block-label">STRING DE CONEXÃO GERADA</div>
-                    <textarea id="qbConnString" class="qb-code qb-code-editable" spellcheck="false" style="min-height: 90px;" placeholder="— preencha os campos acima —"></textarea>
-                    <div class="qb-preview-actions" style="margin-top: 10px;">
+                    <textarea id="qbConnString" class="qb-code qb-code-editable" spellcheck="false" style="min-height: 90px" placeholder="— preencha os campos acima —"></textarea>
+                    <div class="qb-preview-actions" style="margin-top: 10px">
                         <button class="qb-action-btn" onclick="qbCopiarConexao()">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             Copiar
@@ -1146,15 +1230,15 @@
                 </div>
                 <div class="qb-conn-ref" id="qbConnRef"></div>
             </div>
-            <div id="qbConnPlaceholder" class="qb-empty" style="padding: 32px 0;">
+            <div id="qbConnPlaceholder" class="qb-empty" style="padding: 32px 0">
                 Selecione um banco acima para ver os campos de conexão.
             </div>
         </div>
 
         <div id="qb-panel-historico" class="qb-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                <span style="font-size:13px; opacity:0.8;">Últimas queries copiadas</span>
-                <button class="qb-action-btn qb-action-danger" onclick="qbLimparHistorico()">🗑️ Limpar</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
+                <span style="font-size: 13px; opacity: 0.8">Últimas queries copiadas</span>
+                <button class="qb-action-btn qb-action-danger" onclick="qbLimparHistorico()">Limpar</button>
             </div>
             <div id="qbHistoricoList"></div>
         </div>
@@ -1164,15 +1248,15 @@
         <!-- ── SUB-ABA: GERADOR DE IMPLANTAÇÃO ── -->
         <div id="implantacao-panel-geradorimp" class="qb-panel">
 
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-                <button class="btn btn-secondary" style="margin: 0; padding: 10px 20px; font-size: 14px;"
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px">
+                <button class="btn btn-secondary" style="margin: 0; padding: 10px 20px; font-size: 14px"
                     onclick="document.getElementById('pwModal').classList.add('open')">
-                    👥 Usuários Salvos (<span id="savedCount">0</span>)
+                    Usuários Salvos (<span id="savedCount">0</span>)
                 </button>
             </div>
 
             <div class="pw-card">
-                <h3>⚙️ Configurações</h3>
+                <h3>Configurações</h3>
                 <p class="subtitle">Gere e-mail e senha para novos usuários em lote.</p>
 
                 <div class="pw-toggle-row">
@@ -1187,10 +1271,10 @@
                 </div>
 
                 <div id="pwModoAuto">
-                    <div class="form-group" style="margin-bottom: 12px;">
-                        <label style="font-size: 14px; margin-bottom: 6px;">Domínio do E-mail</label>
+                    <div class="form-group" style="margin-bottom: 12px">
+                        <label style="font-size: 14px; margin-bottom: 6px">Domínio do E-mail</label>
                         <div class="pw-input-row">
-                            <span style="color: rgba(255,255,255,0.6); font-size: 14px; white-space: nowrap;">@</span>
+                            <span style="font-size: 14px; white-space: nowrap">@</span>
                             <input type="text" id="pwDominio" value="mobilemed.com.br" placeholder="mobilemed.com.br" oninput="pwAtualizarPreview()">
                             <button onclick="document.getElementById('pwDominio').value='mobilemed.com.br'; pwAtualizarPreview();" title="Restaurar padrão">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1200,41 +1284,41 @@
                             </button>
                         </div>
                     </div>
-                    <div class="form-group" style="margin-bottom: 8px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                            <label style="font-size: 14px; margin-bottom: 0;">Nomes dos Usuários</label>
-                            <span id="pwNomeCount" style="font-size: 12px; opacity: 0.7; background: rgba(255,255,255,0.15); padding: 2px 10px; border-radius: 20px;">0 nomes</span>
+                    <div class="form-group" style="margin-bottom: 8px">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+                            <label style="font-size: 14px; margin-bottom: 0">Nomes dos Usuários</label>
+                            <span id="pwNomeCount" style="font-size: 12px; opacity: 0.7; padding: 2px 10px; border-radius: 20px">0 nomes</span>
                         </div>
                         <textarea id="pwNomes"
                             placeholder="Digite um nome por linha:&#10;João Silva&#10;Maria Souza&#10;Carlos Lima"
                             rows="5" oninput="pwAtualizarContador()"
-                            style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 12px; font-size: 14px; width: 100%; resize: vertical; font-family: 'Segoe UI', sans-serif; outline: none;"></textarea>
-                        <div style="font-size: 12px; opacity: 0.7; margin-top: 6px; font-style: italic;">
-                            💡 João Silva → joao.silva@<span id="pwDominioPreview">mobilemed.com.br</span>
+                            style="border-radius: 10px; padding: 12px; font-size: 14px; width: 100%; resize: vertical; outline: none"></textarea>
+                        <div style="font-size: 12px; opacity: 0.7; margin-top: 6px; font-style: italic">
+                            João Silva → joao.silva@<span id="pwDominioPreview">mobilemed.com.br</span>
                         </div>
                     </div>
                 </div>
 
-                <div id="pwModoManual" style="display: none;">
-                    <div style="font-size: 13px; opacity: 0.8; margin-bottom: 12px; font-style: italic;">
-                        💡 Preencha nome e e-mail completo do usuário manualmente.
+                <div id="pwModoManual" style="display: none">
+                    <div style="font-size: 13px; opacity: 0.8; margin-bottom: 12px; font-style: italic">
+                        Preencha nome e e-mail completo do usuário manualmente.
                     </div>
-                    <div class="form-group" style="margin-bottom: 12px;">
-                        <label style="font-size: 14px; margin-bottom: 6px;">Nome do Usuário</label>
+                    <div class="form-group" style="margin-bottom: 12px">
+                        <label style="font-size: 14px; margin-bottom: 6px">Nome do Usuário</label>
                         <div class="pw-input-row">
-                            <input type="text" id="pwNomeManual" placeholder="Ex: João Silva" style="background: transparent; color: white;">
+                            <input type="text" id="pwNomeManual" placeholder="Ex: João Silva" style="background: transparent">
                         </div>
                     </div>
-                    <div class="form-group" style="margin-bottom: 16px;">
-                        <label style="font-size: 14px; margin-bottom: 6px;">E-mail Completo</label>
+                    <div class="form-group" style="margin-bottom: 16px">
+                        <label style="font-size: 14px; margin-bottom: 6px">E-mail Completo</label>
                         <div class="pw-input-row">
-                            <input type="text" id="pwEmailManualInput" placeholder="Ex: joao.silva@empresa.com.br" style="background: transparent; color: white;">
+                            <input type="text" id="pwEmailManualInput" placeholder="Ex: joao.silva@empresa.com.br" style="background: transparent">
                         </div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label style="font-size: 14px; margin-bottom: 6px;">Prefixo da Senha</label>
+                    <label style="font-size: 14px; margin-bottom: 6px">Prefixo da Senha</label>
                     <div class="pw-input-row">
                         <input type="text" id="pwPrefixImp" value="Mobile" maxlength="20">
                         <button onclick="document.getElementById('pwPrefixImp').value='Mobile'" title="Restaurar padrão">
@@ -1244,11 +1328,15 @@
                             </svg>
                         </button>
                     </div>
+                    <div class="pw-prefix-chips">
+                        <button type="button" class="pw-prefix-chip" onclick="pwSetPrefix('pwPrefixImp', 'Mobile')">Mobile</button>
+                        <button type="button" class="pw-prefix-chip" onclick="pwSetPrefix('pwPrefixImp', 'Onelaudos')">Onelaudos</button>
+                    </div>
                 </div>
 
                 <div class="form-group">
                     <div class="pw-slider-row">
-                        <label style="font-size: 14px; margin-bottom: 0;">Comprimento (depois do @)</label>
+                        <label style="font-size: 14px; margin-bottom: 0">Comprimento (depois do @)</label>
                         <span class="pw-slider-val" id="pwLenImpVal">6</span>
                     </div>
                     <input type="range" class="pw-range" id="pwLenImp" min="6" max="16" value="6"
@@ -1271,7 +1359,7 @@
                     </label>
                 </div>
 
-                <button class="pw-gen-btn" onclick="pwGerarImplantacao()">🔑 Gerar Credenciais</button>
+                <button class="pw-gen-btn" onclick="pwGerarImplantacao()">Gerar Credenciais</button>
             </div>
 
             <div id="pwResultsImp">
@@ -1285,17 +1373,17 @@
         <div id="implantacao-panel-planilha" class="qb-panel">
 
             <div class="plan-nav">
-                <button class="plan-nav-btn active" onclick="planSwitchSection('cliente', this)">🏢 Cliente</button>
-                <button class="plan-nav-btn" onclick="planSwitchSection('equipamentos', this)">🖥️ Equipamentos</button>
-                <button class="plan-nav-btn" onclick="planSwitchSection('servidores', this)">🗄️ Servidores</button>
-                <button class="plan-nav-btn" onclick="planSwitchSection('usuarios', this)">👥 Usuários</button>
-                <button class="plan-nav-btn" onclick="planSwitchSection('anotacoes', this)">📝 Anotações</button>
+                <button class="plan-nav-btn active" onclick="planSwitchSection('cliente', this)">Cliente</button>
+                <button class="plan-nav-btn" onclick="planSwitchSection('equipamentos', this)">Equipamentos</button>
+                <button class="plan-nav-btn" onclick="planSwitchSection('servidores', this)">Servidores</button>
+                <button class="plan-nav-btn" onclick="planSwitchSection('usuarios', this)">Usuários</button>
+                <button class="plan-nav-btn" onclick="planSwitchSection('anotacoes', this)">Anotações</button>
             </div>
 
             <div id="plan-section-cliente" class="plan-section active">
                 <div class="plan-two-col">
                     <div>
-                        <div class="plan-block-title">📋 Dados Cadastrais</div>
+                        <div class="plan-block-title">Dados Cadastrais</div>
                         <div class="plan-field"><label>Nome Fantasia</label><input type="text" id="p_nomefantasia" placeholder="Nome fantasia da empresa"></div>
                         <div class="plan-field"><label>Razão Social</label><input type="text" id="p_razaosocial" placeholder="Razão social completa"></div>
                         <div class="plan-field"><label>CNPJ</label><input type="text" id="p_cnpj" placeholder="00.000.000/0000-00"></div>
@@ -1305,7 +1393,7 @@
                         <div class="plan-field"><label>Cidade</label><input type="text" id="p_cidade" placeholder="Cidade / UF"></div>
                         <div class="plan-field"><label>CEP</label><input type="text" id="p_cep" placeholder="00000-000"></div>
                         <div class="plan-field"><label>Telefone</label><input type="text" id="p_telefone" placeholder="(00) 00000-0000"></div>
-                        <div class="plan-block-title" style="margin-top:20px;">🔗 Sistemas Adicionais</div>
+                        <div class="plan-block-title" style="margin-top: 20px">Sistemas Adicionais</div>
                         <div class="plan-field"><label>Utiliza RIS e HIS? Qual?</label><input type="text" id="p_rishis" placeholder="Sim / Não — qual?"></div>
                         <div class="plan-field"><label>Integração com nosso sistema?</label><input type="text" id="p_integ1" placeholder="Sim / Não"></div>
                         <div class="plan-field"><label>Consultórios acessam imagens externamente?</label><input type="text" id="p_consultorios" placeholder="Sim / Não — quantos?"></div>
@@ -1313,7 +1401,7 @@
                         <div class="plan-field"><label>Integração do PACS com nosso sistema?</label><input type="text" id="p_integpacs" placeholder="Sim / Não"></div>
                     </div>
                     <div>
-                        <div class="plan-block-title">🔌 Router da Mobilemed</div>
+                        <div class="plan-block-title">Router da Mobilemed</div>
                         <div class="plan-field"><label>IP</label><input type="text" id="p_rmm_ip" placeholder="192.168.x.x"></div>
                         <div class="plan-field"><label>Porta</label><input type="text" id="p_rmm_porta" placeholder="Ex: 104"></div>
                         <div class="plan-field"><label>E-Title</label><input type="text" id="p_rmm_etitle" placeholder="AE Title"></div>
@@ -1323,13 +1411,13 @@
                         <div class="plan-field"><label>Senha do Usuário Windows</label><input type="text" id="p_rmm_senhawin" placeholder="Senha"></div>
                         <div class="plan-field"><label>Localização Física do Router</label><input type="text" id="p_rmm_local" placeholder="Ex: Sala de TI, rack 2"></div>
                         <div class="plan-field"><label>Observações</label><input type="text" id="p_rmm_obs" placeholder="Observações"></div>
-                        <div class="plan-block-title" style="margin-top:20px;">💻 Informações do TI</div>
+                        <div class="plan-block-title" style="margin-top: 20px">Informações do TI</div>
                         <div class="plan-field"><label>Responsável do T.I</label><input type="text" id="p_ti_resp" placeholder="Nome do responsável"></div>
                         <div class="plan-field"><label>Fone TI</label><input type="text" id="p_ti_fone" placeholder="(00) 00000-0000"></div>
                         <div class="plan-field"><label>E-mail do TI</label><input type="text" id="p_ti_email" placeholder="ti@empresa.com.br"></div>
                         <div class="plan-field"><label>TI Local ou Terceirizado</label><input type="text" id="p_ti_tipo" placeholder="Local / Terceirizado"></div>
                         <div class="plan-field"><label>Observações TI</label><input type="text" id="p_ti_obs" placeholder="Observações"></div>
-                        <div class="plan-block-title" style="margin-top:20px;">🔌 Router da Worklist</div>
+                        <div class="plan-block-title" style="margin-top: 20px">Router da Worklist</div>
                         <div class="plan-field"><label>IP</label><input type="text" id="p_rwl_ip" placeholder="192.168.x.x"></div>
                         <div class="plan-field"><label>Porta</label><input type="text" id="p_rwl_porta" placeholder="Ex: 104"></div>
                         <div class="plan-field"><label>E-Title</label><input type="text" id="p_rwl_etitle" placeholder="AE Title"></div>
@@ -1343,29 +1431,29 @@
             </div>
 
             <div id="plan-section-equipamentos" class="plan-section">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                    <div class="plan-block-title" style="margin:0;">🖥️ Equipamentos de Imagem</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                    <div class="plan-block-title" style="margin: 0">Equipamentos de Imagem</div>
                     <button class="qb-action-btn qb-action-save" onclick="planAddEquip()">+ Adicionar Equipamento</button>
                 </div>
                 <div id="plan-equip-list"></div>
             </div>
 
             <div id="plan-section-servidores" class="plan-section">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                    <div class="plan-block-title" style="margin:0;">🗄️ Servidores</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                    <div class="plan-block-title" style="margin: 0">Servidores</div>
                     <button class="qb-action-btn qb-action-save" onclick="planAddServidor()">+ Adicionar Servidor</button>
                 </div>
                 <div id="plan-servidor-list"></div>
             </div>
 
             <div id="plan-section-usuarios" class="plan-section">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                    <div class="plan-block-title" style="margin:0;">👥 Usuários do Sistema</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                    <div class="plan-block-title" style="margin: 0">Usuários do Sistema</div>
                     <button class="qb-action-btn qb-action-save" onclick="planAddUsuario()">+ Adicionar Usuário</button>
                 </div>
                 <div id="plan-usuario-list"></div>
                 <div class="plan-perm-ref">
-                    <div class="plan-block-title" style="margin-bottom:10px;">📖 Tipos de Permissão</div>
+                    <div class="plan-block-title" style="margin-bottom: 10px">Tipos de Permissão</div>
                     <div class="plan-perm-item"><strong>MÉDICO RADIOLOGISTA</strong> — Assina laudos, visualiza imagens.</div>
                     <div class="plan-perm-item"><strong>TÉCNICO</strong> — Preparo de exames, conferência de imagens e consulta a pacientes.</div>
                     <div class="plan-perm-item"><strong>DIGITADOR (A)</strong> — Acesso aos exames para auxiliar os médicos nos laudos.</div>
@@ -1377,17 +1465,17 @@
             </div>
 
             <div id="plan-section-anotacoes" class="plan-section">
-                <div class="plan-block-title">📝 Anotações Gerais</div>
+                <div class="plan-block-title">Anotações Gerais</div>
                 <textarea id="p_anotacoes" rows="12" placeholder="Observações gerais sobre a implantação..."
-                    style="width:100%; background:rgba(255,255,255,0.13); color:white; border:1px solid rgba(255,255,255,0.3); border-radius:10px; padding:14px; font-size:13px; font-family:'Segoe UI',sans-serif; outline:none; resize:vertical; line-height:1.6;"></textarea>
+                    style="width: 100%; border-radius: 10px; padding: 14px; font-size: 13px; outline: none; resize: vertical; line-height: 1.6"></textarea>
             </div>
 
-            <div style="margin-top:24px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+            <div style="margin-top: 24px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap">
                 <button class="qb-action-btn qb-action-danger" onclick="planLimparTudo()">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
                     Limpar Tudo
                 </button>
-                <button class="qb-action-btn qb-action-save" style="padding:10px 22px; font-size:13px;" onclick="planExportarExcel()">
+                <button class="qb-action-btn qb-action-save" style="padding: 10px 22px; font-size: 13px" onclick="planExportarExcel()">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Exportar Planilha (.xlsx)
                 </button>
@@ -1398,24 +1486,24 @@
         <!-- ── SUB-ABA: VALIDADOR DE XML ── -->
         <div id="implantacao-panel-xmlvalidador" class="qb-panel">
             <div class="cecho-info-box">
-                🧾 <strong>Validador de XML</strong> — verifica se o XML está bem-formado e detecta problemas de encoding/acentuação (ex: <code>Ã£</code> no lugar de <code>ã</code>). Envie o arquivo <code>.xml</code> para a checagem completa de bytes, ou apenas cole o conteúdo.
+                <strong>Validador de XML</strong> — verifica se o XML está bem-formado e detecta problemas de encoding/acentuação (ex: <code>Ã£</code> no lugar de <code>ã</code>). Envie o arquivo <code>.xml</code> para a checagem completa de bytes, ou apenas cole o conteúdo.
             </div>
 
-            <div class="upload-section" style="margin-top:16px;">
+            <div class="upload-section" style="margin-top: 16px">
                 <div class="file-input-wrapper">
-                    <label for="xmlValidadorFile" class="file-input-label">📁 Selecionar arquivo .xml</label>
+                    <label for="xmlValidadorFile" class="file-input-label">Selecionar arquivo .xml</label>
                     <input type="file" id="xmlValidadorFile" accept=".xml" onchange="xmlValidadorFileChange(this)">
                 </div>
-                <div id="xmlValidadorFileName" style="text-align:center; margin-top:10px;"></div>
+                <div id="xmlValidadorFileName" style="text-align: center; margin-top: 10px"></div>
             </div>
 
-            <div class="qb-block" style="margin-top:16px;">
+            <div class="qb-block" style="margin-top: 16px">
                 <div class="qb-block-label">OU COLE O CONTEÚDO DO XML AQUI</div>
                 <textarea id="xmlValidadorTexto" class="qb-code qb-code-editable" spellcheck="false" rows="12"
                     placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;raiz&gt;...&lt;/raiz&gt;"></textarea>
             </div>
 
-            <div class="qb-preview-actions" style="margin-top:12px;">
+            <div class="qb-preview-actions" style="margin-top: 12px">
                 <button class="qb-action-btn qb-action-save" onclick="xmlValidadorValidar()">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     Validar XML
@@ -1426,10 +1514,13 @@
                 </button>
             </div>
 
-            <div id="xmlValidadorResultado" style="display:none; margin-top:20px;"></div>
+            <div id="xmlValidadorResultado" style="display: none; margin-top: 20px"></div>
         </div><!-- fim implantacao-panel-xmlvalidador -->
 
+
     </div>
+</div>
+
 </div>
 
 <!-- SheetJS para exportar/importar Excel -->
@@ -1448,5 +1539,6 @@
 <script src="js/logo.js"></script>
 <script src="js/dicomcriar.js"></script>
 <script src="js/xmlvalidador.js"></script>
+<script src="js/layout.js"></script>
 </body>
 </html>

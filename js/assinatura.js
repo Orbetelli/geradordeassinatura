@@ -43,7 +43,7 @@ function toggleSig2Modo(on) {
     var label  = document.getElementById('fileInput2Label');
     if (campos) campos.style.display = on ? 'none' : 'block';
     if (hint)   hint.style.display   = on ? 'block' : 'none';
-    if (label)  label.textContent    = on ? '📁 Selecionar Modelo Pronto (PNG)' : '📁 Selecionar Segunda Assinatura';
+    if (label)  label.textContent    = on ? 'Selecionar Modelo Pronto (PNG)' : 'Selecionar Segunda Assinatura';
     // Limpa campos de nome/CRM para não influenciar validação
     if (on) {
         var n2 = document.getElementById('doctorName2');
@@ -86,7 +86,7 @@ function atualizarLabelsFormatoCRM(doctorIndex, register) {
     if (helper) {
         var suffixInput = doctorIndex === 1 ? '' : '2';
         var exemplo = suffixInput === '' ? '12345/SP' : '67890/SP';
-        helper.innerHTML = '💡 Padrão: digite "' + exemplo + '" → "' + register + ': ' + exemplo + '". Compacto: digite "RS 45534" (sem barra) → "' + register + '/RS 45534"';
+        helper.innerHTML = 'Padrão: digite "' + exemplo + '" → "' + register + ': ' + exemplo + '". Compacto: digite "RS 45534" (sem barra) → "' + register + '/RS 45534"';
     }
 }
 

@@ -52,7 +52,7 @@ function iaEnviar() {
     .then(function(data) {
         var loadingEl = document.getElementById('ia-loading-msg');
         if (loadingEl) loadingEl.remove();
-        if (data.error) { iaAdicionarMsg('assistant', '⚠️ Erro: ' + data.error); return; }
+        if (data.error) { iaAdicionarMsg('assistant', 'Erro: ' + data.error); return; }
         var resposta = (data.content && data.content[0] && data.content[0].text) || 'Sem resposta.';
         iaAdicionarMsg('assistant', resposta);
         iaHistorico.push({ role: 'assistant', content: resposta });
@@ -60,7 +60,7 @@ function iaEnviar() {
     .catch(function() {
         var loadingEl = document.getElementById('ia-loading-msg');
         if (loadingEl) loadingEl.remove();
-        iaAdicionarMsg('assistant', '⚠️ Erro ao conectar. Verifique se o deploy está atualizado e a GROQ_API_KEY está configurada no Vercel.');
+        iaAdicionarMsg('assistant', 'Erro ao conectar. Verifique se o deploy está atualizado e a GROQ_API_KEY está configurada no Vercel.');
     })
     .finally(function() {
         iaCarregando = false;

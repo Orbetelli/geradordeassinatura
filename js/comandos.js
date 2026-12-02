@@ -164,7 +164,7 @@ function cmdRenderOS(os) {
         secoes[c.secao].push(c);
     });
 
-    var iconMap = { 'Rede & IP': '🌐', 'Sistema': '🖥️', 'Banco de Dados': '🗄️', 'DICOM / PACS': '📡', 'Firewall': '🔒', 'Portas & Rede': '🔌' };
+    var iconMap = { 'Rede & IP': 'rede', 'Sistema': 'sistema', 'Banco de Dados': 'banco', 'DICOM / PACS': 'dicom', 'Firewall': 'firewall', 'Portas & Rede': 'porta' };
 
     el.innerHTML = Object.keys(secoes).map(function(secao, idx) {
         var id = os + '_' + secao.replace(/[^a-z0-9]/gi,'_');
@@ -175,13 +175,13 @@ function cmdRenderOS(os) {
                 '<span class="cmd-label">' + c.label + '</span>' +
                 '<code class="cmd-code">' + c.cmd + '</code>' +
                 '</div>' +
-                '<button class="cmd-copy-btn" onclick="cmdCopiarItem(this)">📋</button>' +
+                '<button class="cmd-copy-btn" onclick="cmdCopiarItem(this)" title="Copiar" aria-label="Copiar comando">' + icone('copiar') + '</button>' +
                 '</div>';
         }).join('');
         var count = secoes[secao].length;
         return '<div class="cmd-accordion">' +
             '<button class="cmd-accordion-btn" data-secao="' + id + '" onclick="cmdToggleSecao(this)">' +
-                '<span class="cmd-accordion-icon">' + (iconMap[secao] || '🔧') + '</span>' +
+                '<span class="cmd-accordion-icon">' + icone(iconMap[secao] || 'terminal', 18) + '</span>' +
                 '<span class="cmd-accordion-title">' + secao + '</span>' +
                 '<span class="cmd-accordion-count">' + count + '</span>' +
                 '<svg class="cmd-accordion-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>' +
@@ -242,7 +242,7 @@ function cmdFiltrar(q) {
         return;
     }
 
-    var osBadge = { windows: '🪟 Windows', linux: '🐧 Linux' };
+    var osBadge = { windows: 'Windows', linux: 'Linux' };
     resultsEl.innerHTML = '<div class="cmd-search-count">' + filtrado.length + ' comando' + (filtrado.length !== 1 ? 's' : '') + ' encontrado' + (filtrado.length !== 1 ? 's' : '') + '</div>' +
         '<div class="cmd-list">' +
         filtrado.map(function(item) {
@@ -253,7 +253,7 @@ function cmdFiltrar(q) {
                 '<span class="cmd-label">' + c.label + ' <span class="cmd-os-badge">' + osBadge[item.os] + '</span></span>' +
                 '<code class="cmd-code">' + c.cmd + '</code>' +
                 '</div>' +
-                '<button class="cmd-copy-btn" onclick="cmdCopiarItem(this)">📋</button>' +
+                '<button class="cmd-copy-btn" onclick="cmdCopiarItem(this)" title="Copiar" aria-label="Copiar comando">' + icone('copiar') + '</button>' +
                 '</div>';
         }).join('') +
         '</div>';
@@ -282,11 +282,11 @@ function cmdSwitchOS(os, btn) {
 
 function cmdCopiar(btn, texto) {
     navigator.clipboard.writeText(texto).then(function() {
-        var orig = btn.textContent;
-        btn.textContent = '✅';
+        var orig = btn.innerHTML;
+        btn.innerHTML = icone('ok');
         btn.classList.add('copied');
         setTimeout(function() {
-            btn.textContent = orig;
+            btn.innerHTML = orig;
             btn.classList.remove('copied');
         }, 1500);
     });

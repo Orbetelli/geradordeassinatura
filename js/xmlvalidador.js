@@ -105,7 +105,7 @@ function xmlValidadorValidar() {
 
     if (!texto.trim()) {
         resultado.style.display = 'block';
-        resultado.innerHTML = '<div class="dcm-status dcm-status-err">⚠️ Cole o conteúdo do XML ou selecione um arquivo primeiro.</div>';
+        resultado.innerHTML = '<div class="dcm-status dcm-status-err">' + icone('alerta') + ' Cole o conteúdo do XML ou selecione um arquivo primeiro.</div>';
         return;
     }
 
@@ -114,11 +114,11 @@ function xmlValidadorValidar() {
     // 1. Bem-formação
     var wf = xmlValidadorChecarWellFormed(texto);
     if (wf.valido) {
-        html += '<div class="dcm-status dcm-status-ok">✅ XML bem-formado</div>';
+        html += '<div class="dcm-status dcm-status-ok">' + icone('ok') + ' XML bem-formado</div>';
         html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Elemento raiz</span><span class="dcm-tag-val">' + escapeHtml(wf.raiz) + '</span></div>';
         html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Total de elementos</span><span class="dcm-tag-val">' + wf.totalElementos + '</span></div>';
     } else {
-        html += '<div class="dcm-status dcm-status-err">❌ XML inválido — erro de sintaxe</div>';
+        html += '<div class="dcm-status dcm-status-err">' + icone('erro') + ' XML inválido — erro de sintaxe</div>';
         html += '<div class="dcm-warn-box">' + escapeHtml(wf.mensagem) + '</div>';
         if (wf.linha) {
             html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Linha</span><span class="dcm-tag-val">' + wf.linha + (wf.coluna ? ' (coluna ' + wf.coluna + ')' : '') + '</span></div>';
@@ -137,9 +137,9 @@ function xmlValidadorValidar() {
     var utf8Bytes = xmlValidadorChecarUtf8Bytes();
     if (utf8Bytes !== null) {
         if (utf8Bytes) {
-            html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Bytes do arquivo</span><span class="dcm-tag-val" style="color:#38ef7d;">✅ UTF-8 válido</span></div>';
+            html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Bytes do arquivo</span><span class="dcm-tag-val" style="color:#38ef7d;">' + icone('ok', 14) + ' UTF-8 válido</span></div>';
         } else {
-            html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Bytes do arquivo</span><span class="dcm-tag-val" style="color:#facc15;">❌ NÃO é UTF-8 válido</span></div>';
+            html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Bytes do arquivo</span><span class="dcm-tag-val" style="color:#facc15;">' + icone('erro', 14) + ' NÃO é UTF-8 válido</span></div>';
         }
     } else {
         html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Bytes do arquivo</span><span class="dcm-tag-val" style="opacity:0.6;">— (envie o arquivo .xml para essa checagem; texto colado não permite verificar os bytes originais)</span></div>';
@@ -147,19 +147,19 @@ function xmlValidadorValidar() {
     html += '</div>';
 
     if (utf8Bytes === false) {
-        html += '<div class="dcm-warn-box">⚠️ Os bytes do arquivo não formam UTF-8 válido — o arquivo provavelmente está salvo em <strong>ISO-8859-1</strong> ou <strong>Windows-1252</strong>. Reabra e salve novamente escolhendo UTF-8 no editor, ou ajuste o encoding declarado no prólogo para bater com o real.</div>';
+        html += '<div class="dcm-warn-box">' + icone('alerta', 14) + ' Os bytes do arquivo não formam UTF-8 válido — o arquivo provavelmente está salvo em <strong>ISO-8859-1</strong> ou <strong>Windows-1252</strong>. Reabra e salve novamente escolhendo UTF-8 no editor, ou ajuste o encoding declarado no prólogo para bater com o real.</div>';
     }
 
     // 4. Mojibake (acentuação corrompida visível no texto)
     var mojibake = xmlValidadorChecarMojibake(texto);
     html += '<div class="dcm-cat-block"><div class="dcm-cat-title">Acentuação</div><div class="dcm-tag-list">';
     if (mojibake.length) {
-        html += '<div class="dcm-tag-row"><span class="dcm-tag-nome" style="color:#facc15;">⚠️ Padrões corrompidos encontrados</span><span class="dcm-tag-val">' + mojibake.length + ' tipo(s)</span></div>';
+        html += '<div class="dcm-tag-row"><span class="dcm-tag-nome" style="color:#facc15;">' + icone('alerta', 14) + ' Padrões corrompidos encontrados</span><span class="dcm-tag-val">' + mojibake.length + ' tipo(s)</span></div>';
         mojibake.forEach(function(m) {
             html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">"' + escapeHtml(m.padrao) + '" → deveria ser "' + escapeHtml(m.correto) + '"</span><span class="dcm-tag-val">' + m.count + 'x</span></div>';
         });
     } else {
-        html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Resultado</span><span class="dcm-tag-val" style="color:#38ef7d;">✅ Nenhum padrão de acentuação corrompida encontrado</span></div>';
+        html += '<div class="dcm-tag-row"><span class="dcm-tag-nome">Resultado</span><span class="dcm-tag-val" style="color:#38ef7d;">' + icone('ok', 14) + ' Nenhum padrão de acentuação corrompida encontrado</span></div>';
     }
     html += '</div>';
 

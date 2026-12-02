@@ -10,16 +10,16 @@ function cechoValidarAE(inputId, badgeId) {
     if (!badge) return;
     if (!val) { badge.textContent = ''; badge.className = 'cecho-badge'; return; }
     if (val.length > 16) {
-        badge.textContent = '⚠️ máx 16 chars';
+        badge.textContent = 'máx. 16 caracteres';
         badge.className   = 'cecho-badge cecho-badge-warn';
     } else if (!CECHO_AE_REGEX.test(val)) {
-        badge.textContent = '⚠️ caractere inválido';
+        badge.textContent = 'caractere inválido';
         badge.className   = 'cecho-badge cecho-badge-warn';
     } else if (val !== val.trim()) {
-        badge.textContent = '⚠️ espaço no início/fim';
+        badge.textContent = 'espaço no início/fim';
         badge.className   = 'cecho-badge cecho-badge-warn';
     } else {
-        badge.textContent = '✔ válido';
+        badge.textContent = 'válido';
         badge.className   = 'cecho-badge cecho-badge-ok';
     }
 }
@@ -33,19 +33,19 @@ function cechoGerar() {
     if (!el) return;
 
     var cmds = [
-        { label: 'dcm4che (Linux / Windows)',           icon: '🔧', cmd: 'storescu -c ' + aec + '@' + host + ':' + port + ' --echo -b ' + aet },
-        { label: 'DCMTK — echoscu (Linux / Windows)',   icon: '🛠️', cmd: 'echoscu -aec ' + aec + ' -aet ' + aet + ' ' + host + ' ' + port },
-        { label: 'PowerShell — teste de porta',         icon: '🪟', cmd: 'Test-NetConnection -ComputerName ' + host + ' -Port ' + port },
-        { label: 'Linux — netcat (teste de porta)',     icon: '🐧', cmd: 'nc -zv ' + host + ' ' + port }
+        { label: 'dcm4che (Linux / Windows)',           icon: 'terminal', cmd: 'storescu -c ' + aec + '@' + host + ':' + port + ' --echo -b ' + aet },
+        { label: 'DCMTK — echoscu (Linux / Windows)',   icon: 'terminal', cmd: 'echoscu -aec ' + aec + ' -aet ' + aet + ' ' + host + ' ' + port },
+        { label: 'PowerShell — teste de porta',         icon: 'porta', cmd: 'Test-NetConnection -ComputerName ' + host + ' -Port ' + port },
+        { label: 'Linux — netcat (teste de porta)',     icon: 'porta', cmd: 'nc -zv ' + host + ' ' + port }
     ];
 
     el.innerHTML = cmds.map(function(c) {
         var e = c.cmd.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
         return '<div class="cecho-cmd-card">' +
             '<div class="cecho-cmd-header">' +
-                '<span class="cecho-cmd-icon">' + c.icon + '</span>' +
+                '<span class="cecho-cmd-icon">' + icone(c.icon) + '</span>' +
                 '<span class="cecho-cmd-label">' + c.label + '</span>' +
-                '<button class="cecho-copy-btn" onclick="cechoCopiar(this,\'' + e + '\')">📋 Copiar</button>' +
+                '<button class="cecho-copy-btn" onclick="cechoCopiar(this,\'' + e + '\')">' + icone('copiar', 14) + ' Copiar</button>' +
             '</div>' +
             '<code class="cecho-cmd-code">' + c.cmd + '</code>' +
         '</div>';
@@ -57,7 +57,7 @@ function cechoCopiar(btn, cmd) {
     ta.innerHTML = cmd;
     navigator.clipboard.writeText(ta.value).then(function() {
         var orig = btn.innerHTML;
-        btn.innerHTML = '✅ Copiado!';
+        btn.innerHTML = icone('ok', 14) + ' Copiado!';
         setTimeout(function() { btn.innerHTML = orig; }, 1500);
     });
 }

@@ -65,17 +65,17 @@ function storageRender(lista) {
         var idx = STORAGE_GRUPOS.indexOf(g);
 
         var badges = '';
-        if (g.tamanho) badges += '<span class="storage-badge storage-badge-size">💾 ' + g.tamanho + '</span>';
-        if (g.obs)     badges += '<span class="storage-badge storage-badge-obs">📝 ' + g.obs + '</span>';
+        if (g.tamanho) badges += '<span class="storage-badge storage-badge-size">' + icone('disco', 12) + ' ' + g.tamanho + '</span>';
+        if (g.obs)     badges += '<span class="storage-badge storage-badge-obs">' + g.obs + '</span>';
 
         var contatos = '';
-        if (g.gestor)   contatos += '<div class="storage-info-row"><span class="storage-info-label">👤 Gestor</span><span>' + g.gestor + '</span></div>';
-        if (g.telefone) contatos += '<div class="storage-info-row"><span class="storage-info-label">📞 Telefone</span><span>' + g.telefone + '</span></div>';
+        if (g.gestor)   contatos += '<div class="storage-info-row"><span class="storage-info-label">' + icone('pessoa', 14) + ' Gestor</span><span>' + g.gestor + '</span></div>';
+        if (g.telefone) contatos += '<div class="storage-info-row"><span class="storage-info-label">' + icone('telefone', 14) + ' Telefone</span><span>' + g.telefone + '</span></div>';
 
         return '<div class="storage-card">' +
             '<div class="storage-card-header">' +
                 '<div class="storage-card-title">' +
-                    '<span class="storage-icon">🗄️</span>' +
+                    '<span class="storage-icon">' + icone('banco', 18) + '</span>' +
                     '<span class="storage-nome">' + g.nome + '</span>' +
                     (badges ? '<div class="storage-badges">' + badges + '</div>' : '') +
                 '</div>' +

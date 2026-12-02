@@ -149,7 +149,7 @@ function planExportarExcel() {
 
     var btn = document.querySelector('[onclick="planExportarExcel()"]');
     var orig = btn ? btn.innerHTML : '';
-    if (btn) { btn.innerHTML = '⏳ Gerando...'; btn.disabled = true; }
+    if (btn) { btn.innerHTML = 'Gerando...'; btn.disabled = true; }
 
     fetch('/api/gerar-planilha', {
         method: 'POST',

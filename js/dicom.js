@@ -31,8 +31,8 @@ var DICOM_UID_DICT = {
     '1.2.840.10008.1.2.4.50':        { nome: 'JPEG Baseline (Process 1)',           cat: 'Transfer Syntax', obs: 'JPEG com perda — qualidade reduzida' },
     '1.2.840.10008.1.2.4.57':        { nome: 'JPEG Lossless (Non-Hierarchical)',    cat: 'Transfer Syntax', obs: 'JPEG sem perda — boa qualidade' },
     '1.2.840.10008.1.2.4.70':        { nome: 'JPEG Lossless (Selection Value 1)',   cat: 'Transfer Syntax', obs: 'JPEG sem perda — mais comum em CR/DR' },
-    '1.2.840.10008.1.2.4.90':        { nome: 'JPEG 2000 Lossless',                 cat: 'Transfer Syntax', obs: '⚠️ JPEG 2000 sem perda — requer decoder especial' },
-    '1.2.840.10008.1.2.4.91':        { nome: 'JPEG 2000 (Lossy)',                  cat: 'Transfer Syntax', obs: '⚠️ JPEG 2000 com perda — pode causar problemas em alguns viewers' },
+    '1.2.840.10008.1.2.4.90':        { nome: 'JPEG 2000 Lossless',                 cat: 'Transfer Syntax', obs: 'JPEG 2000 sem perda — requer decoder especial' },
+    '1.2.840.10008.1.2.4.91':        { nome: 'JPEG 2000 (Lossy)',                  cat: 'Transfer Syntax', obs: 'JPEG 2000 com perda — pode causar problemas em alguns viewers' },
     '1.2.840.10008.1.2.5':           { nome: 'RLE Lossless',                        cat: 'Transfer Syntax', obs: 'Run-Length Encoding sem perda' },
 };
 
@@ -76,7 +76,7 @@ function dcmLerArquivo(input) {
     if (!file) return;
 
     var statusEl = document.getElementById('dcm_status');
-    if (statusEl) { statusEl.textContent = '⏳ Lendo arquivo...'; statusEl.className = 'dcm-status dcm-status-loading'; }
+    if (statusEl) { statusEl.textContent = 'Lendo arquivo...'; statusEl.className = 'dcm-status dcm-status-loading'; }
 
     var reader = new FileReader();
     reader.onload = function(e) {
@@ -84,15 +84,15 @@ function dcmLerArquivo(input) {
             var buffer = e.target.result;
             dcmDados = dcmParsear(buffer);
             dcmRenderizar(file.name, buffer.byteLength);
-            if (statusEl) { statusEl.textContent = '✅ Arquivo lido com sucesso'; statusEl.className = 'dcm-status dcm-status-ok'; }
+            if (statusEl) { statusEl.innerHTML = icone('ok') + ' Arquivo lido com sucesso'; statusEl.className = 'dcm-status dcm-status-ok'; }
         } catch(err) {
-            if (statusEl) { statusEl.textContent = '❌ Erro: ' + err.message; statusEl.className = 'dcm-status dcm-status-err'; }
+            if (statusEl) { statusEl.innerHTML = icone('erro') + ' Erro: ' + escapeHtml(err.message); statusEl.className = 'dcm-status dcm-status-err'; }
             var resultEl = document.getElementById('dcm_resultado');
             if (resultEl) resultEl.innerHTML = '';
         }
     };
     reader.onerror = function() {
-        if (statusEl) { statusEl.textContent = '❌ Falha ao ler o arquivo'; statusEl.className = 'dcm-status dcm-status-err'; }
+        if (statusEl) { statusEl.innerHTML = icone('erro') + ' Falha ao ler o arquivo'; statusEl.className = 'dcm-status dcm-status-err'; }
     };
     reader.readAsArrayBuffer(file);
 }
@@ -243,7 +243,7 @@ function dcmRenderizar(fileName, fileSize) {
     var html = '';
 
     html += '<div class="dcm-file-header">' +
-        '<span class="dcm-file-icon">📄</span>' +
+        '<span class="dcm-file-icon">' + icone('arquivo', 24) + '</span>' +
         '<div>' +
         '<div class="dcm-file-name">' + escapeHtml(fileName) + '</div>' +
         '<div class="dcm-file-meta">' + (fileSize / 1024).toFixed(1) + ' KB' +
@@ -253,7 +253,7 @@ function dcmRenderizar(fileName, fileSize) {
         '</div>';
 
     if (ts && (ts === '1.2.840.10008.1.2.4.90' || ts === '1.2.840.10008.1.2.4.91')) {
-        html += '<div class="dcm-warn-box">⚠️ Transfer Syntax <strong>JPEG 2000</strong> — metadados lidos normalmente. ' +
+        html += '<div class="dcm-warn-box">' + icone('alerta', 14) + ' Transfer Syntax <strong>JPEG 2000</strong> — metadados lidos normalmente. ' +
             'Visualização de imagem não suportada sem decoder adicional.</div>';
     }
 
@@ -287,7 +287,7 @@ function dcmRenderizar(fileName, fileSize) {
     });
 
     html += '<div class="dcm-export-row">' +
-        '<button class="dcm-export-btn" onclick="dcmExportarJSON()">📥 Exportar JSON</button>' +
+        '<button class="dcm-export-btn" onclick="dcmExportarJSON()">' + icone('baixar', 14) + ' Exportar JSON</button>' +
         '</div>';
 
     el.innerHTML = html;
@@ -441,7 +441,7 @@ function dcmLerArquivo2(input) {
     var reader = new FileReader();
     reader.onload = function(e) {
         dcmDados2 = dcmParsear(e.target.result);
-        if (statusEl) statusEl.textContent = '✅ ' + file.name + ' carregado';
+        if (statusEl) statusEl.innerHTML = icone('ok', 14) + ' ' + escapeHtml(file.name) + ' carregado';
         var btnComp = document.getElementById('dcm_comp_btn');
         if (btnComp) btnComp.disabled = !dcmDados || !dcmDados2;
     };
@@ -487,10 +487,10 @@ function dcmComparar() {
     var resumo = document.getElementById('dcm_comp_resumo');
     if (resumo) {
         resumo.innerHTML =
-            '<span style="color:#facc15; font-weight:600;">⚠️ ' + diferentes + ' diferentes</span> &nbsp;|&nbsp; ' +
-            '<span style="opacity:0.7;">📄 ' + apenasA + ' só no arquivo 1</span> &nbsp;|&nbsp; ' +
-            '<span style="opacity:0.7;">📄 ' + apenasB + ' só no arquivo 2</span> &nbsp;|&nbsp; ' +
-            '<span style="opacity:0.5;">✅ ' + iguais + ' iguais</span>';
+            '<span style="color:#facc15; font-weight:600;">' + icone('alerta', 14) + ' ' + diferentes + ' diferentes</span> &nbsp;|&nbsp; ' +
+            '<span style="opacity:0.7;">' + apenasA + ' só no arquivo 1</span> &nbsp;|&nbsp; ' +
+            '<span style="opacity:0.7;">' + apenasB + ' só no arquivo 2</span> &nbsp;|&nbsp; ' +
+            '<span style="opacity:0.6;">' + iguais + ' iguais</span>';
     }
 
     var el = document.getElementById('dcm_comp_resultado');

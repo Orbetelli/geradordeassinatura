@@ -67,6 +67,34 @@ function pwGerarSenha(len,useSpecial,upperOnly) {
     return mandatory.join('');
 }
 
+// ── Atalhos de prefixo (Mobile / Onelaudos) ──
+function pwSincronizarChipsPrefixo(inputId) {
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    var grupo = input.closest('.form-group');
+    if (!grupo) return;
+    var valor = input.value.trim();
+    grupo.querySelectorAll('.pw-prefix-chip').forEach(function(c) {
+        c.classList.toggle('active', c.textContent.trim() === valor);
+    });
+}
+
+function pwSetPrefix(inputId, valor) {
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    input.value = valor;
+    pwSincronizarChipsPrefixo(inputId);
+}
+
+(function pwInitChipsPrefixo() {
+    ['pwPrefix', 'pwPrefixImp'].forEach(function(id) {
+        var input = document.getElementById(id);
+        if (!input) return;
+        input.addEventListener('input', function() { pwSincronizarChipsPrefixo(id); });
+        pwSincronizarChipsPrefixo(id);
+    });
+})();
+
 // Gerador individual (Geral)
 function pwGerarSenhas() {
     var prefix     = document.getElementById('pwPrefix').value || 'Mobile';
@@ -121,7 +149,7 @@ function pwSalvarGeral(btn) {
     if (existe) {
         var btnEl = btn;
         while (btnEl && btnEl.tagName !== 'BUTTON') { btnEl = btnEl.parentElement; }
-        if (btnEl) pwGeralFeedback(btnEl, '✅');
+        if (btnEl) pwGeralFeedback(btnEl, icone('ok', 15));
         return;
     }
 
@@ -141,7 +169,7 @@ function pwSalvarGeral(btn) {
 
     var btnEl = btn;
     while (btnEl && btnEl.tagName !== 'BUTTON') { btnEl = btnEl.parentElement; }
-    if (btnEl) pwGeralFeedback(btnEl, '✅');
+    if (btnEl) pwGeralFeedback(btnEl, icone('ok', 15));
 }
 
 function pwGeralFeedback(btn, icon) {
@@ -287,14 +315,18 @@ function pwCopiarCredenciais() {
     navigator.clipboard.writeText(texto).then(function(){pwFeedbackBtn('.pw-btn-credenciais','Copiado!');});
 }
 
+// ── Portais da mensagem ──
+// url   = endereço que aparece na mensagem
+// marca = nome usado na abertura ("Telerradiologia ...") e na assinatura ("Equipe ...")
 var PW_PORTAIS = {
-    'mobilemed':    'laudos.mobilemed.com.br/login',
-    'mobilemedvet': 'portal.mobilemedvet.com.br/exames'
+    'mobilemed':    { url: 'laudos.mobilemed.com.br/login',            marca: 'MobileMed' },
+    'mobilemedvet': { url: 'portal.mobilemedvet.com.br/exames',        marca: 'MobileMed' },
+    'onelaudos':    { url: 'https://onelaudos.mobilemed.com.br/login', marca: 'Onelaudos' }
 };
 
-function pwGetPortal() {
+function pwGetPortalInfo() {
     var sel = document.getElementById('pwPortalSelect');
-    return sel ? (PW_PORTAIS[sel.value] || PW_PORTAIS['mobilemed']) : PW_PORTAIS['mobilemed'];
+    return (sel && PW_PORTAIS[sel.value]) || PW_PORTAIS['mobilemed'];
 }
 
 function pwSelecionarPortal(valor, btn) {
@@ -305,17 +337,17 @@ function pwSelecionarPortal(valor, btn) {
 }
 
 function pwGetMsgPadrao() {
-    var portal = pwGetPortal();
+    var info = pwGetPortalInfo();
     return [
-        'Seja bem-vindo(a) ao nosso sistema de Telerradiologia MobileMed!',
+        'Seja bem-vindo(a) ao nosso sistema de Telerradiologia ' + info.marca + '!',
         'Seguem abaixo as informacoes necessarias para o seu primeiro acesso:',
         '',
-        'Portal: ' + portal,
+        'Portal: ' + info.url,
         'Login (e-mail): {email}',
         'Senha Temporaria: {senha}',
         '',
         'Atenciosamente,',
-        'Equipe MobileMed'
+        'Equipe ' + info.marca
     ].join('\n');
 }
 
