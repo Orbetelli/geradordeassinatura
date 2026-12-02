@@ -17,6 +17,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "img/*",
+      "use": "@vercel/static"
+    },
+    {
       "src": "api/ia-diagnostico.js",
       "use": "@vercel/node"
     }
@@ -37,6 +41,10 @@
     {
       "src": "/js/(.*)",
       "dest": "/js/$1"
+    },
+    {
+      "src": "/img/(.*)",
+      "dest": "/img/$1"
     },
     {
       "src": "/(.*)",
